@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yi-Kai Huang — Games, Graphics, Sound</title>
+  <meta name="description" content="Yi-Kai (Daniel) Huang — game designer and graphics programmer. NYU Game Design + Computer Science." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Limelight&family=Josefin+Sans:wght@400;600;700&family=Inter+Tight:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Nav -->
+  <nav class="nav">
+    <a href="#top" class="brand deco">YKH</a>
+    <div class="nav-links label">
+      <a href="#dossier">Dossier</a>
+      <a href="#hand">Work</a>
+      <a href="#research">Research</a>
+      <a href="#gazette">Experience</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <button id="sound-toggle" class="sound label" aria-pressed="false">Sound off</button>
+  </nav>
+
+  <!-- Hero: GeoWorld ManifoldSkybox -->
+  <header class="hero" id="top">
+    <canvas id="sky" aria-label="GeoWorld's ManifoldSkybox shader running live. Click for a beat, hold to clear the level."></canvas>
+    <svg class="deco-frame" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <rect x="1.2" y="1.8" width="97.6" height="96.4" />
+      <rect x="2" y="3" width="96" height="94" />
+      <path d="M2 3 L50 6 L98 3 M2 97 L50 94 L98 97 M2 3 L4 50 L2 97 M98 3 L96 50 L98 97" />
+    </svg>
+    <div class="plaque">
+      <p class="label">Agent file · No. 0001</p>
+      <h1 class="deco">Yi-Kai Huang</h1>
+      <p class="plaque-sub">Game designer &amp; graphics programmer</p>
+    </div>
+    <p class="sky-cap label">
+      <span>Sky: GeoWorld / ManifoldSkybox.shader, ported to WebGL2</span>
+      <span>Click for a beat · Hold to clear the level</span>
+    </p>
+  </header>
+
+  <main>
+    <!-- About: Espionage identity card -->
+    <section class="dossier band" id="dossier">
+      <div class="id-card">
+        <img class="id-bg" src="assets/espionage/id-card.jpg" alt="" />
+        <figure class="id-photo media" data-media="assets/avatar" data-label="avatar"></figure>
+        <dl class="id-fields">
+          <div><dt>Agent</dt><dd>Yi-Kai Huang</dd></div>
+          <div><dt>Codename</dt><dd>Daniel</dd></div>
+        </dl>
+      </div>
+      <div class="dossier-text">
+        <p class="label gold">Dossier</p>
+        <h2 class="deco title">I make games,<br />and the systems under them.</h2>
+        <p class="lede">
+          Senior at NYU in Game Design (BFA, Tisch Game Center) and Computer Science (BS). It started with a
+          spy card game I drew on paper in high school. Now I write the shaders, physics and sound that make
+          a game feel alive.
+        </p>
+        <dl class="facts">
+          <div><dt class="label">Based in</dt><dd>New York</dd></div>
+          <div><dt class="label">Speaks</dt><dd>English · 中文 · 日本語</dd></div>
+          <div><dt class="label">Next</dt><dd>Grad school in graphics / HCI, Fall 2027</dd></div>
+          <div><dt class="label">File</dt><dd><a href="assets/resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Projects: a hand of Espionage cards -->
+    <section class="hand-band band" id="hand">
+      <div class="section-head">
+        <h2 class="deco title">The Hand</h2>
+        <p class="hint">Eight projects, dealt from the Espionage deck. Pick a card.</p>
+      </div>
+      <div class="hand" id="hand-cards"></div>
+      <div class="more">
+        <p class="label">Also on itch.io</p>
+        <ul id="more-games"></ul>
+      </div>
+    </section>
+
+    <!-- Research -->
+    <section class="research band" id="research">
+      <div class="research-text">
+        <p class="label gold">Research · NYU Courant · with Prof. Gizem Kayar</p>
+        <h2 class="deco title">Sound, from physics.</h2>
+        <p>
+          Animated fluids and objects usually get recorded sound effects layered on afterward. I'm working on
+          synthesizing that sound directly from the simulation: bubbles, impacts, vibrating surfaces. A
+          listening study then tests whether people hear it as real.
+        </p>
+        <p class="label dim">2026 – present · DURF funded · SPH · Modal synthesis · Harmonic Fluids</p>
+      </div>
+      <figure class="research-fig">
+        <canvas id="modal" aria-label="Interactive modal synthesis demo"></canvas>
+        <figcaption class="label">Strike the bar anywhere. Where you hit it decides which modes ring.</figcaption>
+      </figure>
+    </section>
+
+    <!-- Experience as a newspaper -->
+    <section class="gazette band" id="gazette">
+      <header class="masthead">
+        <p class="label">Vol. 4 · New York · Career edition</p>
+        <h2 class="deco">The Daily Dispatch</h2>
+        <p class="label">Games · Graphics · Sound</p>
+      </header>
+      <div class="columns">
+        <article class="lead-story">
+          <p class="label kicker">May – Aug 2026 · VIA Technologies</p>
+          <h3>Intern builds Gaussian Splatting pipeline from raw sensor data</h3>
+          <p>
+            As a Software Engineering Intern on the Edge AI team, Huang assembled an end-to-end 3D reconstruction
+            pipeline from RoboSense Active Camera data: FAST-LIVO SLAM over ROS bags up to 92 GB, a bridge from the
+            sensor's depth format to 16-bit inverse depth, and 3DGS training on CUDA.
+          </p>
+        </article>
+        <article>
+          <p class="label kicker">2025 – now · PGPT Studio</p>
+          <h3>Eight friends, two engines, one jam at a time</h3>
+          <p>
+            Co-founder, lead programmer and game designer of an indie team spread across cities, shipping
+            game-jam games in Unreal and Unity, each one a different kind of play.
+          </p>
+        </article>
+        <article>
+          <p class="label kicker">2025 – now · New York University</p>
+          <h3>TA for Intermediate Game Development</h3>
+          <p>Runs Unity coding labs, debugs student projects and teaches sessions on input and output systems.</p>
+        </article>
+        <aside class="classifieds">
+          <p class="label kicker">Classifieds · Toolkit</p>
+          <p><b>Code</b> C, C++, C#, Python, Java, JavaScript, HLSL / GLSL, CUDA</p>
+          <p><b>Engines</b> Unity, Unreal (C++ / Blueprint), GameMaker, Qt</p>
+          <p><b>Audio</b> Wwise, FMOD, procedural and physically based sound</p>
+          <p><b>Make</b> Blender, Maya, Illustrator, InDesign, Photoshop, Premiere</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Contact on the Espionage board -->
+    <section class="contact" id="contact">
+      <div class="contact-plaque">
+        <p class="label gold">Make contact</p>
+        <h2 class="deco">Let's make something playable.</h2>
+        <div class="contact-links">
+          <a href="mailto:danielhuang0905@outlook.com">danielhuang0905@outlook.com</a>
+          <a href="https://www.linkedin.com/in/yi-kai-huang-694b6330b/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://daniel-huang.itch.io/" target="_blank" rel="noopener">itch.io</a>
+          <a href="https://github.com/USERNAME" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer label">
+    <span>© 2026 Yi-Kai Huang</span>
+    <span>Art from Espionage 5.0 · Sky from GeoWorld</span>
+  </footer>
+
+  <!-- Card detail -->
+  <dialog id="card-dialog" class="card-dialog">
+    <button class="close label" aria-label="Close">Close</button>
+    <div class="dialog-grid">
+      <figure class="media dialog-media"></figure>
+      <div class="dialog-body">
+        <p class="label gold" id="d-kind"></p>
+        <h3 class="deco" id="d-title"></h3>
+        <p id="d-summary"></p>
+        <dl class="d-meta">
+          <div><dt class="label">Role</dt><dd id="d-roles"></dd></div>
+          <div><dt class="label">Tools</dt><dd id="d-tools"></dd></div>
+          <div><dt class="label">When</dt><dd id="d-year"></dd></div>
+        </dl>
+        <div class="d-links" id="d-links"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
