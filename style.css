@@ -109,10 +109,12 @@ h1 { font: 700 clamp(84px, 14vw, 230px)/.82 var(--sans); letter-spacing: -.055em
 
 .more { margin-top: 56px; border-top: 1px solid var(--line); padding-top: 18px; display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 20px; align-items: start; }
 .more > .mono { padding-top: 12px; color: var(--dim); }
-.more ul { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
-.more a { display: inline-flex; gap: 10px; align-items: baseline; border: 1px solid var(--line); border-radius: 99px; text-decoration: none; padding: 9px 16px; min-height: 42px; font-weight: 500; transition: background .2s, border-color .2s; }
-.more a:hover { background: var(--klein); border-color: var(--klein); }
-.more small { font: 10px var(--mono); text-transform: uppercase; opacity: .65; }
+.more ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
+.more a { display: block; text-decoration: none; }
+.more img { width: 100%; aspect-ratio: 315 / 250; object-fit: cover; display: block; border-radius: 10px; background: var(--bg-2); transition: transform .3s cubic-bezier(.2, .8, .2, 1), box-shadow .3s; }
+.more a:hover img { transform: translateY(-4px) rotate(-1deg); box-shadow: 0 0 0 2px var(--klein-hi); }
+.more span { display: block; margin-top: 8px; font-weight: 600; font-size: 15px; }
+.more small { display: block; font: 10px var(--mono); text-transform: uppercase; color: var(--dim); }
 
 /* ---------- Dialog ---------- */
 .card-dialog { margin: auto; width: min(980px, calc(100% - 32px)); max-height: calc(100% - 32px); background: var(--fg); color: var(--bg); border: 0; border-radius: 18px; padding: 0; overflow: hidden; }

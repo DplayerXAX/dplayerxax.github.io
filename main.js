@@ -1,8 +1,8 @@
-import { PROJECTS, MORE_GAMES } from "./data.js?v=8";
-import { createSky } from "./sky.js?v=8";
-import { createCreature } from "./creature.js?v=8";
-import { createTrace } from "./trace.js?v=8";
-import { initShaderLab } from "./shaderlab.js?v=8";
+import { PROJECTS, MORE_GAMES } from "./data.js?v=9";
+import { createSky } from "./sky.js?v=9";
+import { createCreature } from "./creature.js?v=9";
+import { createTrace } from "./trace.js?v=9";
+import { initShaderLab } from "./shaderlab.js?v=9";
 
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const DPR = Math.min(devicePixelRatio || 1, 2);
@@ -48,6 +48,21 @@ async function loadMedia(el, base, label) {
   return false;
 }
 
+// Remote cover first (itch.io), then local media
+async function loadCover(el, p, label) {
+  if (p.cover) {
+    try {
+      const img = await tryImage(p.cover);
+      el.querySelectorAll("img, video").forEach((n) => n.remove());
+      el.classList.remove("placeholder");
+      img.alt = "";
+      el.appendChild(img);
+      return true;
+    } catch (_) { /* fall through */ }
+  }
+  return loadMedia(el, p.media, label);
+}
+
 document.querySelectorAll(".media[data-media]").forEach((el) => loadMedia(el, el.dataset.media, el.dataset.label));
 
 /* ================= Audio ================= */
@@ -87,12 +102,18 @@ const MODES = [
 ];
 const BELL = [{ f: 1, d: 2.2, a: 0.8 }, { f: 2, d: 3, a: 0.25 }, { f: 3.01, d: 4, a: 0.12 }];
 
+// Background music: quiet, looping, only while sound is on
+const music = new Audio("assets/audio/mining-island.mp3");
+music.loop = true;
+music.volume = 0.12;
+
 const soundBtn = document.getElementById("sound-toggle");
 soundBtn.addEventListener("click", () => {
   audio.init();
   audio.enabled = !audio.enabled;
   if (audio.ctx.state === "suspended") audio.ctx.resume();
   soundBtn.textContent = audio.enabled ? "Sound on" : "Sound off";
+  if (audio.enabled) music.play().catch(() => {}); else music.pause();
   soundBtn.setAttribute("aria-pressed", String(audio.enabled));
 });
 
@@ -161,12 +182,13 @@ document.getElementById("clear-marks").addEventListener("click", () => { trace.c
 
 initShaderLab();
 
-// Play the WaterCave recording only while it is on screen
-const caveVideo = document.querySelector('[data-shader="watercave"] video');
-new IntersectionObserver(([e]) => {
-  if (e.isIntersecting) { caveVideo.preload = "auto"; caveVideo.play().catch(() => {}); }
-  else caveVideo.pause();
-}, { threshold: 0.25 }).observe(caveVideo);
+// Videos in the shader grid play only while on screen
+document.querySelectorAll(".lazy-video").forEach((v) => {
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) { v.preload = "auto"; v.play().catch(() => {}); }
+    else v.pause();
+  }, { threshold: 0.25 }).observe(v);
+});
 
 /* ================= The Hand ================= */
 
@@ -187,7 +209,7 @@ new IntersectionObserver(([e]) => {
       </span>
     </button>`).join("");
 
-  root.querySelectorAll(".window").forEach((el) => loadMedia(el, el.dataset.media));
+  root.querySelectorAll(".window").forEach((el, i) => loadCover(el, PROJECTS[i]));
 
   const cards = [...root.querySelectorAll(".card")];
   let dealt = false;
@@ -235,7 +257,7 @@ new IntersectionObserver(([e]) => {
       a.href = l.href; a.target = "_blank"; a.rel = "noopener"; a.textContent = l.label;
       $("d-links").appendChild(a);
     });
-    loadMedia(dlg.querySelector(".dialog-media"), p.media, `${p.media.split("/").pop()} · clip or screenshot`);
+    loadCover(dlg.querySelector(".dialog-media"), p, `${p.media.split("/").pop()} · clip or screenshot`);
     dlg.showModal();
     say(["good choice", "ooh, that one", "I like this one"][Math.floor(Math.random() * 3)], 1600);
     audio.strike(392, MODES, 0.35);
@@ -245,7 +267,7 @@ new IntersectionObserver(([e]) => {
   dlg.addEventListener("close", () => dlg.querySelectorAll("video").forEach((v) => v.pause()));
 
   document.getElementById("more-games").innerHTML = MORE_GAMES.map((g) =>
-    `<li><a href="${g.href}" target="_blank" rel="noopener">${g.title}<small>${g.note}</small></a></li>`).join("");
+    `<li><a href="${g.href}" target="_blank" rel="noopener"><img src="${g.img}" alt="" loading="lazy" /><span>${g.title}</span><small>${g.note}</small></a></li>`).join("");
 })();
 
 /* ================= Research: modal synthesis figure ================= */

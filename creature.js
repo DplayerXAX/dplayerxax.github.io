@@ -135,18 +135,77 @@ export function createCreature(canvas, { say, onPoke } = {}) {
   const body = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 64), bodyMaterial);
   creature.add(body);
 
-  // One big eye: white sclera, black iris, a glint
+  // The eye: a clear glass cornea over a detailed iris, with a thin rim and a fixed glint
+  function irisTexture() {
+    const c = document.createElement("canvas");
+    c.width = c.height = 256;
+    const g = c.getContext("2d");
+    const cx = 128, r = 124;
+    const grad = g.createRadialGradient(cx, cx, 18, cx, cx, r);
+    grad.addColorStop(0, "#d9e3ff");
+    grad.addColorStop(0.35, "#6f8fff");
+    grad.addColorStop(0.75, "#1d3fbf");
+    grad.addColorStop(0.95, "#0a1650");
+    grad.addColorStop(1, "rgba(10, 22, 80, 0)");
+    g.fillStyle = grad;
+    g.beginPath(); g.arc(cx, cx, r, 0, Math.PI * 2); g.fill();
+    // Radial fibers
+    for (let i = 0; i < 160; i++) {
+      const a = (i / 160) * Math.PI * 2 + Math.random() * 0.02;
+      const r0 = 30 + Math.random() * 10, r1 = 90 + Math.random() * 30;
+      g.strokeStyle = `rgba(255, 255, 255, ${0.08 + Math.random() * 0.18})`;
+      g.lineWidth = 0.6 + Math.random() * 0.8;
+      g.beginPath();
+      g.moveTo(cx + Math.cos(a) * r0, cx + Math.sin(a) * r0);
+      g.lineTo(cx + Math.cos(a) * r1, cx + Math.sin(a) * r1);
+      g.stroke();
+    }
+    // Limbal ring
+    g.strokeStyle = "rgba(4, 10, 40, 0.9)";
+    g.lineWidth = 6;
+    g.beginPath(); g.arc(cx, cx, r - 8, 0, Math.PI * 2); g.stroke();
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    return t;
+  }
+
   const eye = new THREE.Group();
-  const sclera = new THREE.Mesh(new THREE.SphereGeometry(0.36, 48, 32), new THREE.MeshLambertMaterial({ color: 0xffffff, emissive: 0x777777 }));
   const eyeball = new THREE.Group();
-  const iris = new THREE.Mesh(new THREE.SphereGeometry(0.17, 32, 24), new THREE.MeshBasicMaterial({ color: 0x0a0a0a }));
-  iris.scale.set(1, 1, 0.45);
-  iris.position.z = 0.3;
-  const glint = new THREE.Mesh(new THREE.SphereGeometry(0.045, 16, 12), new THREE.MeshBasicMaterial({ color: 0xffffff }));
-  glint.position.set(0.06, 0.06, 0.39);
-  eyeball.add(iris);
-  eye.add(sclera, eyeball, glint);
-  eye.position.set(0, 0.18, 0.82);
+  const iris = new THREE.Mesh(
+    new THREE.CircleGeometry(0.2, 64),
+    new THREE.MeshBasicMaterial({ map: irisTexture(), transparent: true })
+  );
+  iris.position.z = 0.2;
+  const pupil = new THREE.Mesh(new THREE.CircleGeometry(0.065, 48), new THREE.MeshBasicMaterial({ color: 0x050505 }));
+  pupil.position.z = 0.201;
+  eyeball.add(iris, pupil);
+  // Faint milky sclera so the eye still reads as a ball against the body
+  const sclera = new THREE.Mesh(
+    new THREE.SphereGeometry(0.3, 48, 32),
+    new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.16, depthWrite: false })
+  );
+  // Glass cornea: transparent in the middle, bright at grazing angles
+  const cornea = new THREE.Mesh(
+    new THREE.SphereGeometry(0.305, 48, 32),
+    new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false,
+      vertexShader: `varying vec3 vN; varying vec3 vV;
+        void main() { vec4 mv = modelViewMatrix * vec4(position, 1.0); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }`,
+      fragmentShader: `varying vec3 vN; varying vec3 vV;
+        void main() {
+          float f = pow(1.0 - max(dot(normalize(vN), normalize(vV)), 0.0), 2.2);
+          gl_FragColor = vec4(vec3(0.92, 0.95, 1.0), 0.05 + 0.75 * f);
+        }`,
+    })
+  );
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.006, 8, 96), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.85 }));
+  rim.position.z = 0.02;
+  const glint = new THREE.Mesh(new THREE.CircleGeometry(0.028, 24), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+  glint.position.set(0.075, 0.085, 0.29);
+  const glint2 = new THREE.Mesh(new THREE.CircleGeometry(0.012, 16), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+  glint2.position.set(-0.05, -0.06, 0.295);
+  eye.add(sclera, eyeball, cornea, rim, glint, glint2);
+  eye.position.set(0, 0.16, 0.86);
   creature.add(eye);
   scene.add(creature);
   scene.add(new THREE.AmbientLight(0xffffff, 0.6));
@@ -324,7 +383,7 @@ export function createCreature(canvas, { say, onPoke } = {}) {
     eyeball.rotation.x += (THREE.MathUtils.clamp(-pitchE, -0.6, 0.6) - eyeball.rotation.x) * 0.25;
     // Pupil widens when the pointer is close or when held
     const near = state.dragging ? 1 : THREE.MathUtils.clamp(1 - state.pointerWorld.distanceTo(state.pos) / (state.scale * 3), 0, 1);
-    iris.scale.x = iris.scale.y = 1 + near * 0.35;
+    pupil.scale.setScalar(1 + near * 0.6 + (state.dragging ? 0.4 : 0));
 
     // Blinking; closed while asleep
     state.blinkT += dt;

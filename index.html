@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=8" />
+  <link rel="stylesheet" href="style.css?v=9" />
   <script type="importmap">
     { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
   </script>
@@ -87,10 +87,10 @@
         <figure class="shader-tile" data-shader="cylinders"><canvas aria-label="Fake Cylinders"></canvas></figure>
         <figure class="shader-tile" data-shader="clock"><canvas aria-label="Clock Planet"></canvas></figure>
         <figure class="shader-tile" data-shader="underwater"><canvas aria-label="Under the Surface"></canvas></figure>
-        <figure class="shader-tile" data-shader="ocean"><canvas aria-label="Ray-marched Ocean"></canvas></figure>
-        <figure class="shader-tile" data-shader="tidal"><canvas aria-label="Tidal Dream"></canvas></figure>
+        <figure class="shader-tile"><video class="lazy-video" src="assets/shaderlab/toon-water.mp4" poster="assets/shaderlab/toon-water.jpg" muted loop playsinline preload="none" aria-label="Toon Water"></video></figure>
+        <figure class="shader-tile"><video class="lazy-video" src="assets/shaderlab/mind-surf.mp4" poster="assets/shaderlab/mind-surf.jpg" muted loop playsinline preload="none" aria-label="Mind Surf"></video></figure>
         <figure class="shader-tile" data-shader="reframe"><canvas aria-label="Color Reframe"></canvas></figure>
-        <figure class="shader-tile" data-shader="watercave"><video src="assets/shaderlab/watercave.mp4" poster="assets/shaderlab/watercave-poster.jpg" muted loop playsinline preload="none" aria-label="The Water Draws the Cave"></video></figure>
+        <figure class="shader-tile" data-shader="watercave"><video class="lazy-video" src="assets/shaderlab/watercave.mp4" poster="assets/shaderlab/watercave-poster.jpg" muted loop playsinline preload="none" aria-label="The Water Draws the Cave"></video></figure>
         <figure class="shader-tile"><img src="assets/transmutation/hanging-lake.jpg" alt="CaveHangingLake" loading="lazy" /></figure>
         <figure class="shader-tile"><img src="assets/transmutation/ceiling-water.jpg" alt="CaveHangingWater" loading="lazy" /></figure>
         <figure class="shader-tile"><img src="assets/transmutation/light-volume.jpg" alt="CaveLightVolume" loading="lazy" /></figure>
@@ -191,6 +191,6 @@
     </div>
   </dialog>
 
-  <script type="module" src="main.js?v=8"></script>
+  <script type="module" src="main.js?v=9"></script>
 </body>
 </html>

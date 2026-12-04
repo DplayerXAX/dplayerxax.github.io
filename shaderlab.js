@@ -549,6 +549,7 @@ function loadImage(src) {
 }
 
 async function runTile(canvas, src, { image, uniforms, scale: resScale = 1 } = {}) {
+  if (!canvas) return;
   const gl = canvas.getContext("webgl2", { antialias: false });
   if (!gl) return;
   const mk = (type, s) => {
