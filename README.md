@@ -9,6 +9,7 @@ index.html   page layout and text
 style.css    theme (Espionage Art Deco: charcoal, gold, cream)
 data.js      project cards and itch.io list (edit content here)
 sky.js       GeoWorld ManifoldSkybox ported to WebGL2 (hero)
+shaderlab.js ShaderLab coursework shaders ported to WebGL2
 main.js      card hand, detail dialog, modal-synthesis figure, audio
 assets/      media (see below)
 ```
@@ -36,7 +37,7 @@ Compress clips before committing, for example:
 ffmpeg -i in.mov -vf "scale=1280:-2,fps=30" -an -c:v libx264 -crf 26 -preset veryfast -movflags +faststart out.mp4
 ```
 
-Already included: `assets/espionage/` (card back, ID card, playboard) from Espionage 5.0.
+Already included: `assets/espionage/` (Espionage 5.0 art), `assets/shaderlab/` (WaterCave recording, GeoWorld render used as an image-effect source), `assets/transmutation/` (Transmutation captures).
 
 ## Deploy
 

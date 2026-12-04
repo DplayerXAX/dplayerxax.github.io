@@ -1,5 +1,6 @@
 import { PROJECTS, MORE_GAMES } from "./data.js";
 import { createSky } from "./sky.js";
+import { initShaderLab } from "./shaderlab.js";
 
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const DPR = Math.min(devicePixelRatio || 1, 2);
@@ -95,13 +96,29 @@ soundBtn.addEventListener("click", () => {
 
 /* ================= Hero: GeoWorld sky ================= */
 
-// A short arpeggio on each beat, in the spirit of GeoWorld's block arpeggiator
-const ARP = [261.63, 329.63, 392.0, 523.25];
+// Short arpeggios in the spirit of GeoWorld's block arpeggiator
+const skyState = document.getElementById("sky-state");
+const IDLE_ARP = [261.63, 329.63, 392.0, 523.25];
+const COMBAT_ARP = [220.0, 207.65, 174.61, 146.83];
+const VICTORY_ARP = [392.0, 493.88, 587.33, 783.99, 987.77];
 createSky(document.getElementById("sky"), {
-  onBeat() {
-    ARP.forEach((f, i) => audio.strike(f, BELL, 0.5, i * 0.09));
+  onToggle(combat) {
+    skyState.textContent = combat ? "Combat · Click for idle · Hold for victory" : "Idle · Click for combat · Hold for victory";
+    (combat ? COMBAT_ARP : IDLE_ARP).forEach((f, i) => audio.strike(f, BELL, 0.5, i * 0.09));
+  },
+  onVictory() {
+    VICTORY_ARP.forEach((f, i) => audio.strike(f, BELL, 0.45, i * 0.11));
   },
 });
+
+initShaderLab();
+
+// Play the WaterCave recording only while it is on screen
+const caveVideo = document.querySelector('[data-shader="watercave"] video');
+new IntersectionObserver(([e]) => {
+  if (e.isIntersecting) { caveVideo.preload = "auto"; caveVideo.play().catch(() => {}); }
+  else caveVideo.pause();
+}, { threshold: 0.25 }).observe(caveVideo);
 
 /* ================= The Hand ================= */
 
@@ -266,7 +283,7 @@ createSky(document.getElementById("sky"), {
 const io = new IntersectionObserver((entries) => entries.forEach((e) => {
   if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
 }), { threshold: 0.12 });
-document.querySelectorAll(".dossier > *, .section-head, .research > *, .masthead, .columns > *, .contact-plaque").forEach((el) => {
+document.querySelectorAll(".dossier > *, .section-head, .shader-tile, .research > *, .masthead, .columns > *, .contact-plaque").forEach((el) => {
   el.classList.add("reveal");
   io.observe(el);
 });

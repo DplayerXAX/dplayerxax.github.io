@@ -93,6 +93,19 @@ export const PROJECTS = [
     links: [],
   },
   {
+    id: "transmutation",
+    title: "Transmutation",
+    suit: "♠",
+    year: "Capstone · 2026",
+    kind: "First-person creature ecology game",
+    roles: ["Graphics programmer", "Shader author"],
+    tools: ["Unity URP", "HLSL", "Wwise"],
+    media: "assets/projects/transmutation",
+    summary:
+      "A team capstone about creatures, ecology and a reflection space. I wrote much of its shader work, including the dark-tunnel underground where water and living light reveal a cave drawn only in ink lines.",
+    links: [],
+  },
+  {
     id: "via-3dgs",
     title: "3DGS Pipeline",
     suit: "♣",

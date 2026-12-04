@@ -17,6 +17,7 @@
     <div class="nav-links label">
       <a href="#dossier">Dossier</a>
       <a href="#hand">Work</a>
+      <a href="#shaders">Shaders</a>
       <a href="#research">Research</a>
       <a href="#gazette">Experience</a>
       <a href="#contact">Contact</a>
@@ -26,7 +27,7 @@
 
   <!-- Hero: GeoWorld ManifoldSkybox -->
   <header class="hero" id="top">
-    <canvas id="sky" aria-label="GeoWorld's ManifoldSkybox shader running live. Click for a beat, hold to clear the level."></canvas>
+    <canvas id="sky" aria-label="GeoWorld's ManifoldSkybox shader running live. Click to switch between idle and combat, hold for the victory state."></canvas>
     <svg class="deco-frame" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
       <rect x="1.2" y="1.8" width="97.6" height="96.4" />
       <rect x="2" y="3" width="96" height="94" />
@@ -39,7 +40,7 @@
     </div>
     <p class="sky-cap label">
       <span>Sky: GeoWorld / ManifoldSkybox.shader, ported to WebGL2</span>
-      <span>Click for a beat · Hold to clear the level</span>
+      <span id="sky-state">Idle · Click for combat · Hold for victory</span>
     </p>
   </header>
 
@@ -75,12 +76,104 @@
     <section class="hand-band band" id="hand">
       <div class="section-head">
         <h2 class="deco title">The Hand</h2>
-        <p class="hint">Eight projects, dealt from the Espionage deck. Pick a card.</p>
+        <p class="hint">Nine projects, dealt from the Espionage deck. Pick a card.</p>
       </div>
       <div class="hand" id="hand-cards"></div>
       <div class="more">
         <p class="label">Also on itch.io</p>
         <ul id="more-games"></ul>
+      </div>
+    </section>
+
+
+    <!-- Shader showcase -->
+    <section class="shaders band" id="shaders">
+      <div class="section-head">
+        <div>
+          <p class="label gold">Shaders</p>
+          <h2 class="deco title">Shaders, running live.</h2>
+        </div>
+        <p class="hint">Written in HLSL for Unity URP. The live ones are ported line by line to WebGL2 for this page; move over each one.</p>
+      </div>
+      <p class="label sub-head">ShaderLab · Unity URP coursework</p>
+      <div class="shader-grid">
+        <figure class="shader-tile" data-shader="cylinders">
+          <canvas aria-label="Fake 3D cylinders shader"></canvas>
+          <figcaption>
+            <p class="label gold">Week 2 · Shaping</p>
+            <h3 class="deco">Fake Cylinders</h3>
+            <p>Nine cylinders turning in 3D, drawn on a flat quad with no geometry. Each one is a rectangle plus two ellipses, and only the cap facing you gets painted, colored by which way it has turned.</p>
+            <p class="label src">shaping.shader</p>
+          </figcaption>
+        </figure>
+        <figure class="shader-tile" data-shader="clock">
+          <canvas aria-label="Clock planet shader"></canvas>
+          <figcaption>
+            <p class="label gold">Week 3 · Transformations</p>
+            <h3 class="deco">Clock Planet</h3>
+            <p>A clock with no numbers, set to your local time. The sun is the hour, the moon is the minute, the comet is the second, and the ocean fills clockwise as the hour passes.</p>
+            <p class="label src">week 3 homework.shader</p>
+          </figcaption>
+        </figure>
+        <figure class="shader-tile" data-shader="underwater">
+          <canvas aria-label="Underwater light shader"></canvas>
+          <figcaption>
+            <p class="label gold">Week 4 · Noise</p>
+            <h3 class="deco">Under the Surface</h3>
+            <p>God rays, caustics and three layers of wobbling bubbles, all from value noise and fBm. The light source follows your cursor.</p>
+            <p class="label src">HW_4.shader</p>
+          </figcaption>
+        </figure>
+        <figure class="shader-tile" data-shader="ocean">
+          <canvas aria-label="Ray-marched ocean shader"></canvas>
+          <figcaption>
+            <p class="label gold">Week 13 · Shader languages</p>
+            <h3 class="deco">Ray-marched Ocean</h3>
+            <p>Ported from GLSL to HLSL (from afl_ext's MIT ocean): waves summed with drag, ray-marched between two planes, Schlick Fresnel, cheap atmosphere and ACES tone mapping. Hover to turn the camera.</p>
+            <p class="label src">procedural ocean.shader</p>
+          </figcaption>
+        </figure>
+        <figure class="shader-tile" data-shader="tidal">
+          <canvas aria-label="Tidal Dream image effect on a GeoWorld render"></canvas>
+          <figcaption>
+            <p class="label gold">Week 10 · Image effects</p>
+            <h3 class="deco">Tidal Dream</h3>
+            <p>A full-screen pass that floods the frame: a moving waterline, noise-bent refraction, RGB dispersion and light ribbons. Here it runs over a GeoWorld render; move up and down to set the tide.</p>
+            <p class="label src">TidalDream.shader</p>
+          </figcaption>
+        </figure>
+        <figure class="shader-tile" data-shader="reframe">
+          <canvas aria-label="Color Reframe image effect on Espionage art"></canvas>
+          <figcaption>
+            <p class="label gold">Week 10 · Image effects</p>
+            <h3 class="deco">Color Reframe</h3>
+            <p>The frame becomes a stained-glass collage: tiles refract, swap columns, shift channels and cycle tints. Running over Espionage's lobby art; hover to shuffle harder.</p>
+            <p class="label src">ColorReframe.shader</p>
+          </figcaption>
+        </figure>
+        <figure class="shader-tile wide" data-shader="watercave">
+          <video src="assets/shaderlab/watercave.mp4" poster="assets/shaderlab/watercave-poster.jpg" muted loop playsinline preload="none" aria-label="WaterCave shader showcase recording"></video>
+          <figcaption>
+            <p class="label gold">Final project · Recorded in Unity</p>
+            <h3 class="deco">The Water Draws the Cave</h3>
+            <p>A pitch-black cave that exists only as ink lines, revealed by five beads of light moving through gravity-defying water. Blobs, streams and drops are capsules in one GPU buffer joined by a smooth minimum and ray-marched once. Light inside the water uses the exact integral of 1/d², and each bead's octahedral thickness map draws contour lines on the rock. A ceiling lake mirrors the whole scene, and a smaller mirror plus ray culling took a frame from about 215 ms to 61 ms on integrated graphics.</p>
+            <p class="label src">Water.shader · Field.hlsl · Rock.shader · Lake.shader · Bead.shader · Lens.shader</p>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="trans">
+        <div class="trans-head">
+          <p class="label sub-head">Transmutation · team capstone</p>
+          <p class="hint">A first-person game about creatures and ecology. I wrote much of its shader work, especially the dark-tunnel underground, where nothing is visible until something living lights it.</p>
+        </div>
+        <div class="trans-strip">
+          <figure><img src="assets/transmutation/hanging-lake.jpg" alt="Toon hanging lake in the dark tunnels" loading="lazy" /><figcaption><b>CaveHangingLake</b> Upside-down lake with toon ripple bands</figcaption></figure>
+          <figure><img src="assets/transmutation/ceiling-water.jpg" alt="Clear water hanging from the cave ceiling" loading="lazy" /><figcaption><b>CaveHangingWater</b> Clear water draped under rock</figcaption></figure>
+          <figure><img src="assets/transmutation/light-volume.jpg" alt="Hard-edged light volume revealing the cave" loading="lazy" /><figcaption><b>CaveLightVolume</b> Banded light shells clipped by depth</figcaption></figure>
+          <figure><img src="assets/transmutation/strange-water.jpg" alt="Floating blob of strange water" loading="lazy" /><figcaption><b>StrangeWater</b> Toon water with marched light shafts</figcaption></figure>
+          <figure><img src="assets/transmutation/flora.jpg" alt="Field of abstract flowers" loading="lazy" /><figcaption><b>Flora</b> Two-sided petals with color fringes</figcaption></figure>
+        </div>
       </div>
     </section>
 
@@ -151,7 +244,7 @@
           <a href="mailto:danielhuang0905@outlook.com">danielhuang0905@outlook.com</a>
           <a href="https://www.linkedin.com/in/yi-kai-huang-694b6330b/" target="_blank" rel="noopener">LinkedIn</a>
           <a href="https://daniel-huang.itch.io/" target="_blank" rel="noopener">itch.io</a>
-          <a href="https://github.com/USERNAME" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/DplayerXAX" target="_blank" rel="noopener">GitHub</a>
         </div>
       </div>
     </section>
@@ -159,7 +252,7 @@
 
   <footer class="footer label">
     <span>© 2026 Yi-Kai Huang</span>
-    <span>Art from Espionage 5.0 · Sky from GeoWorld</span>
+    <span>Art from Espionage 5.0 · Sky from GeoWorld · Shaders from ShaderLab</span>
   </footer>
 
   <!-- Card detail -->
