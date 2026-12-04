@@ -1,8 +1,8 @@
-import { PROJECTS, MORE_GAMES } from "./data.js?v=9";
-import { createSky } from "./sky.js?v=9";
-import { createCreature } from "./creature.js?v=9";
-import { createTrace } from "./trace.js?v=9";
-import { initShaderLab } from "./shaderlab.js?v=9";
+import { PROJECTS, MORE_GAMES } from "./data.js?v=11";
+import { createSky } from "./sky.js?v=11";
+import { createCreature } from "./creature.js?v=11";
+import { createTrace } from "./trace.js?v=11";
+import { initShaderLab } from "./shaderlab.js?v=11";
 
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const DPR = Math.min(devicePixelRatio || 1, 2);
@@ -169,7 +169,7 @@ const trace = createTrace(document.getElementById("trace"), {
     creature.glance(x, y);
     audio.strike(660 + Math.random() * 300, BELL, 0.15);
     if (n === 1) say("you left a mark. it'll stay.", 2200);
-    else if (n % 10 === 0) say(`${n} marks. it's yours now.`, 2000);
+    else if (n % 10 === 0) say(`Now you have ${n} marks on the web.`, 2200);
     updateNote();
   },
 });

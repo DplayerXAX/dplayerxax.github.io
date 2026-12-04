@@ -263,7 +263,6 @@ void main() {
   result = mix(result, grid2Col * beatBoost * intensity, sphereGrid2 * 0.28);
   result = mix(result, floorCol, floorGrid * mix(0.85, 1.10, cm));
   result = mix(result, gridCol * 1.3, cubes * mix(0.40, 0.75, cm));
-  result += gridCol * ripple * mix(0.5, 1.0, cm);
 
   // Combat: tilted orbit-trap rings (rift-tear lines)
   if (cm > 0.01) {
@@ -359,7 +358,6 @@ export function createSky(canvas, { onToggle, onVictory } = {}) {
   const HOLD_MS = 380;
   host.addEventListener("pointerdown", (e) => {
     if (e.target.closest("a, button")) return;
-    state.beat = 1;
     state.holding = true;
     state.holdT = performance.now();
   });

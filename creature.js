@@ -52,6 +52,9 @@ float snoise(vec3 v) {
 const MAX_POKES = 4;
 
 const bodyMaterial = new THREE.ShaderMaterial({
+  transparent: true,
+  depthWrite: false,
+  side: THREE.DoubleSide,
   uniforms: {
     uTime: { value: 0 },
     uBreath: { value: 1 },
@@ -71,8 +74,10 @@ const bodyMaterial = new THREE.ShaderMaterial({
       vec3 n = normalize(position);
       float t = uTime;
       // Breathing, a slow skin crawl, and extra twitching when excited
-      float field = snoise(n * 1.5 + vec3(0.0, t * 0.25, t * 0.15));
-      float d = 0.07 * field + 0.035 * sin(t * 1.4) * uBreath;
+      // Liquid: two layers of slowly flowing noise, so the surface sloshes rather than crawls
+      float field = snoise(n * 1.5 + vec3(0.0, t * 0.35, t * 0.2));
+      float slosh = snoise(n * 2.6 + vec3(t * 0.6, -t * 0.4, 0.0));
+      float d = 0.08 * field + 0.04 * slosh + 0.035 * sin(t * 1.4) * uBreath;
       d += 0.05 * uExcite * snoise(n * 4.0 + t * 3.0);
       // Poke waves travel out from where it was touched
       for (int i = 0; i < ${MAX_POKES}; i++) {
@@ -102,22 +107,26 @@ const bodyMaterial = new THREE.ShaderMaterial({
     void main() {
       vec3 n = normalize(cross(dFdx(vPos), dFdy(vPos)));
       vec3 V = normalize(cameraPosition - vPos);
-      if (dot(n, V) < 0.0) n = -n;
+      bool back = dot(n, V) < 0.0;
+      if (back) n = -n;
       vec3 L = normalize(vec3(-0.5, 0.8, 0.6));
       vec3 klein = vec3(0.0, 0.184, 0.655);
-      float diff = max(dot(n, L), 0.0);
-      float rim = pow(1.0 - max(dot(n, V), 0.0), 2.5);
-      vec3 col = klein * (0.55 + 0.65 * diff);
-      col += vec3(0.25, 0.42, 1.0) * rim * 0.65;
-      // Fine white contour lines, like a topographic map of its skin
-      float c = vField * 6.0 + uTime * 0.15;
+      float facing = max(dot(n, V), 0.0);
+      float fres = pow(1.0 - facing, 2.2);
+      // Translucent liquid: thin and deep blue where you look straight in, denser at the edges
+      vec3 col = mix(klein * 1.25, vec3(0.32, 0.5, 1.0), fres);
+      col *= 0.75 + 0.35 * max(dot(n, L), 0.0);
+      // Faint drifting contour lines inside the liquid
+      float c = vField * 6.0 + uTime * 0.25;
       float w = fwidth(c);
       float line = smoothstep(0.5 - w * 1.5, 0.5, abs(fract(c) - 0.5));
-      col = mix(col, vec3(1.0), line * 0.55);
-      // Small specular
+      col = mix(col, vec3(0.85, 0.92, 1.0), line * (back ? 0.12 : 0.3));
+      // Sharp wet highlight
       vec3 H = normalize(L + V);
-      col += pow(max(dot(n, H), 0.0), 60.0) * 0.5;
-      gl_FragColor = vec4(col, 1.0);
+      float spec = pow(max(dot(n, H), 0.0), 90.0);
+      col += spec * 0.9;
+      float alpha = back ? 0.18 : clamp(0.28 + 0.6 * fres + spec, 0.0, 1.0);
+      gl_FragColor = vec4(col, alpha);
     }`,
 });
 
@@ -176,13 +185,13 @@ export function createCreature(canvas, { say, onPoke } = {}) {
     new THREE.MeshBasicMaterial({ map: irisTexture(), transparent: true })
   );
   iris.position.z = 0.2;
-  const pupil = new THREE.Mesh(new THREE.CircleGeometry(0.065, 48), new THREE.MeshBasicMaterial({ color: 0x050505 }));
+  const pupil = new THREE.Mesh(new THREE.CircleGeometry(0.065, 48), new THREE.MeshBasicMaterial({ color: 0x050505, transparent: true }));
   pupil.position.z = 0.201;
   eyeball.add(iris, pupil);
   // Faint milky sclera so the eye still reads as a ball against the body
   const sclera = new THREE.Mesh(
     new THREE.SphereGeometry(0.3, 48, 32),
-    new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.16, depthWrite: false })
+    new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.88, depthWrite: false })
   );
   // Glass cornea: transparent in the middle, bright at grazing angles
   const cornea = new THREE.Mesh(
@@ -200,12 +209,19 @@ export function createCreature(canvas, { say, onPoke } = {}) {
   );
   const rim = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.006, 8, 96), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.85 }));
   rim.position.z = 0.02;
-  const glint = new THREE.Mesh(new THREE.CircleGeometry(0.028, 24), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+  const glint = new THREE.Mesh(new THREE.CircleGeometry(0.028, 24), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true }));
   glint.position.set(0.075, 0.085, 0.29);
-  const glint2 = new THREE.Mesh(new THREE.CircleGeometry(0.012, 16), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+  const glint2 = new THREE.Mesh(new THREE.CircleGeometry(0.012, 16), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true }));
   glint2.position.set(-0.05, -0.06, 0.295);
   eye.add(sclera, eyeball, cornea, rim, glint, glint2);
-  eye.position.set(0, 0.16, 0.86);
+  eye.position.set(0, 0.16, 0.8);
+  eye.traverse((o) => (o.renderOrder = 2));
+  sclera.renderOrder = 2;
+  eyeball.traverse((o) => (o.renderOrder = 3));
+  iris.material.depthTest = false; pupil.material.depthTest = false;
+  iris.renderOrder = 3; pupil.renderOrder = 4;
+  cornea.renderOrder = 5; rim.renderOrder = 5; glint.renderOrder = 6; glint2.renderOrder = 6;
+  body.renderOrder = 1;
   creature.add(eye);
   scene.add(creature);
   scene.add(new THREE.AmbientLight(0xffffff, 0.6));
