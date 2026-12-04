@@ -1,8 +1,8 @@
-import { PROJECTS, MORE_GAMES } from "./data.js?v=13";
-import { createSky } from "./sky.js?v=13";
-import { createCreature } from "./creature.js?v=13";
-import { createTrace } from "./trace.js?v=13";
-import { initShaderLab } from "./shaderlab.js?v=13";
+import { PROJECTS, MORE_GAMES } from "./data.js?v=14";
+import { createSky } from "./sky.js?v=14";
+import { createCreature } from "./creature.js?v=14";
+import { createTrace } from "./trace.js?v=14";
+import { initShaderLab } from "./shaderlab.js?v=14";
 
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const DPR = Math.min(devicePixelRatio || 1, 2);

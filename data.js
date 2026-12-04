@@ -12,7 +12,7 @@ export const PROJECTS = [
     kind: "3D Gaussian Splatting reconstruction",
     roles: ["SWE intern, Edge AI"],
     tools: ["SLAM", "ROS", "PyTorch / CUDA"],
-    media: "assets/experience/via",
+    media: "assets/projects/via-3dgs",
     summary:
       "End-to-end reconstruction from RoboSense Active Camera data: FAST-LIVO SLAM on 44–92 GB ROS bags, depth-format bridging, and Gaussian Splatting training.",
     links: [],
