@@ -1,8 +1,8 @@
-import { PROJECTS, MORE_GAMES } from "./data.js?v=11";
-import { createSky } from "./sky.js?v=11";
-import { createCreature } from "./creature.js?v=11";
-import { createTrace } from "./trace.js?v=11";
-import { initShaderLab } from "./shaderlab.js?v=11";
+import { PROJECTS, MORE_GAMES } from "./data.js?v=12";
+import { createSky } from "./sky.js?v=12";
+import { createCreature } from "./creature.js?v=12";
+import { createTrace } from "./trace.js?v=12";
+import { initShaderLab } from "./shaderlab.js?v=12";
 
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const DPR = Math.min(devicePixelRatio || 1, 2);
@@ -349,6 +349,39 @@ document.querySelectorAll(".lazy-video").forEach((v) => {
     ctx.fillText("s(t) = Σ aᵢ e^(−dᵢt) sin(2πfᵢt)", pad, H - 14 * d);
   }
   draw();
+})();
+
+/* ================= Experience: photos follow the pointer ================= */
+
+(function experiencePhotos() {
+  const float = document.querySelector(".xp-float");
+  if (!float) return;
+  const pos = { x: 0, y: 0, tx: 0, ty: 0 };
+  let cycle = 0, timer = 0;
+  document.querySelectorAll(".xp li[data-imgs]").forEach((li) => {
+    const imgs = li.dataset.imgs.split(" ");
+    // Inline thumbnails for touch screens
+    const strip = document.createElement("div");
+    strip.className = "xp-thumbs";
+    strip.innerHTML = imgs.map((s) => `<img src="${s}" alt="" loading="lazy" />`).join("");
+    li.querySelector("div").appendChild(strip);
+    li.addEventListener("pointerenter", (e) => {
+      pos.x = pos.tx = e.clientX; pos.y = pos.ty = e.clientY;
+      cycle = 0;
+      float.style.backgroundImage = `url(${imgs[0]})`;
+      float.classList.add("on");
+      clearInterval(timer);
+      if (imgs.length > 1) timer = setInterval(() => { cycle = (cycle + 1) % imgs.length; float.style.backgroundImage = `url(${imgs[cycle]})`; }, 1400);
+    });
+    li.addEventListener("pointerleave", () => { float.classList.remove("on"); clearInterval(timer); });
+  });
+  addEventListener("pointermove", (e) => { pos.tx = e.clientX; pos.ty = e.clientY; }, { passive: true });
+  (function loop() {
+    requestAnimationFrame(loop);
+    const dx = pos.tx - pos.x;
+    pos.x += dx * 0.12; pos.y += (pos.ty - pos.y) * 0.12;
+    float.style.transform = `translate(${pos.x + 24}px, ${pos.y - 110}px) rotate(${Math.max(-12, Math.min(12, dx * 0.08))}deg)`;
+  })();
 })();
 
 /* ================= Scroll reveal ================= */

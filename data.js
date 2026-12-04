@@ -12,8 +12,7 @@ export const PROJECTS = [
     kind: "3D turn-based multiplayer card game",
     roles: ["Designer", "Programmer", "Producer"],
     tools: ["Unity", "C#", "Networking"],
-    cover: ITCH("aW1nLzIxMjk5MjM0LnBuZw==") + "/qwHfiQ.png",
-    media: "assets/projects/espionage",
+    media: "assets/experience/espionage",
     summary:
       "A spy card game I first designed on paper in high school and kept iterating for years. Version 5.0 is a 3D, online multiplayer build released on itch.io.",
     links: [{ label: "itch.io", href: "https://daniel-huang.itch.io/espionage5-0" }],
