@@ -7,273 +7,190 @@
   <meta name="description" content="Yi-Kai (Daniel) Huang — game designer and graphics programmer. NYU Game Design + Computer Science." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Limelight&family=Josefin+Sans:wght@400;600;700&family=Inter+Tight:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=8" />
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+  </script>
 </head>
 <body>
+  <canvas id="world" aria-hidden="true"></canvas>
+  <canvas id="trace" aria-hidden="true"></canvas>
+  <div id="bubble" class="bubble mono" aria-live="polite"></div>
+
   <!-- Nav -->
   <nav class="nav">
-    <a href="#top" class="brand deco">YKH</a>
-    <div class="nav-links label">
-      <a href="#dossier">Dossier</a>
+    <a href="#top" class="brand">ykh<span class="dot"></span></a>
+    <div class="nav-links mono">
+      <a href="#about">About</a>
       <a href="#hand">Work</a>
       <a href="#shaders">Shaders</a>
       <a href="#research">Research</a>
-      <a href="#gazette">Experience</a>
+      <a href="#experience">Experience</a>
       <a href="#contact">Contact</a>
     </div>
-    <button id="sound-toggle" class="sound label" aria-pressed="false">Sound off</button>
+    <button id="sound-toggle" class="sound mono" aria-pressed="false">Sound off</button>
   </nav>
 
-  <!-- Hero: GeoWorld ManifoldSkybox -->
-  <header class="hero" id="top">
-    <canvas id="sky" aria-label="GeoWorld's ManifoldSkybox shader running live. Click to switch between idle and combat, hold for the victory state."></canvas>
-    <svg class="deco-frame" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-      <rect x="1.2" y="1.8" width="97.6" height="96.4" />
-      <rect x="2" y="3" width="96" height="94" />
-      <path d="M2 3 L50 6 L98 3 M2 97 L50 94 L98 97 M2 3 L4 50 L2 97 M98 3 L96 50 L98 97" />
-    </svg>
-    <div class="plaque">
-      <p class="label">Agent file · No. 0001</p>
-      <h1 class="deco">Yi-Kai Huang</h1>
-      <p class="plaque-sub">Game designer &amp; graphics programmer</p>
+  <!-- Hero -->
+  <header class="hero" id="top" data-creature="0.42 -0.02 1.55" data-say="">
+    <div class="hero-text">
+      <p class="mono hello">NYU · Game Design + Computer Science · 2027</p>
+      <h1>Yi-Kai<br />Huang</h1>
+      <p class="hero-sub">Game designer &amp; graphics programmer. I build <em>things that react.</em></p>
+      <p class="mono hint">The blue one lives here. Poke it, drag it, throw it. Click anywhere to leave a mark.</p>
     </div>
-    <p class="sky-cap label">
-      <span>Sky: GeoWorld / ManifoldSkybox.shader, ported to WebGL2</span>
-      <span id="sky-state">Idle · Click for combat · Hold for victory</span>
-    </p>
   </header>
 
   <main>
-    <!-- About: Espionage identity card -->
-    <section class="dossier band" id="dossier">
-      <div class="id-card">
-        <img class="id-bg" src="assets/espionage/id-card.jpg" alt="" />
-        <figure class="id-photo media" data-media="assets/avatar" data-label="avatar"></figure>
-        <dl class="id-fields">
-          <div><dt>Agent</dt><dd>Yi-Kai Huang</dd></div>
-          <div><dt>Codename</dt><dd>Daniel</dd></div>
-        </dl>
-      </div>
-      <div class="dossier-text">
-        <p class="label gold">Dossier</p>
-        <h2 class="deco title">I make games,<br />and the systems under them.</h2>
+    <!-- About -->
+    <section class="about band" id="about" data-creature="0.8 -0.5 0.7" data-say="that's him. I'm his blob.">
+      <div class="about-text">
+        <p class="label mono">About</p>
+        <h2 class="title">I make games, and the systems <em>under</em> them.</h2>
         <p class="lede">
           Senior at NYU in Game Design (BFA, Tisch Game Center) and Computer Science (BS). It started with a
           spy card game I drew on paper in high school. Now I write the shaders, physics and sound that make
           a game feel alive.
         </p>
         <dl class="facts">
-          <div><dt class="label">Based in</dt><dd>New York</dd></div>
-          <div><dt class="label">Speaks</dt><dd>English · 中文 · 日本語</dd></div>
-          <div><dt class="label">Next</dt><dd>Grad school in graphics / HCI, Fall 2027</dd></div>
-          <div><dt class="label">File</dt><dd><a href="assets/resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></dd></div>
+          <div><dt class="mono">Based in</dt><dd>New York</dd></div>
+          <div><dt class="mono">Speaks</dt><dd>English · 中文 · 日本語</dd></div>
+          <div><dt class="mono">Next</dt><dd>Grad school in graphics / HCI, Fall 2027</dd></div>
+          <div><dt class="mono">Resume</dt><dd><a href="assets/resume.pdf" target="_blank" rel="noopener">resume.pdf</a></dd></div>
         </dl>
       </div>
+      <figure class="media avatar" data-media="assets/avatar" data-label="avatar"></figure>
     </section>
 
-    <!-- Projects: a hand of Espionage cards -->
-    <section class="hand-band band" id="hand">
+    <!-- Work -->
+    <section class="hand-band band" id="hand" data-creature="0.78 0.6 0.55" data-say="go on, pick a card">
       <div class="section-head">
-        <h2 class="deco title">The Hand</h2>
-        <p class="hint">Nine projects, dealt from the Espionage deck. Pick a card.</p>
+        <p class="label mono">Work</p>
+        <h2 class="title">Work</h2>
       </div>
       <div class="hand" id="hand-cards"></div>
       <div class="more">
-        <p class="label">Also on itch.io</p>
+        <p class="mono">Also on itch.io</p>
         <ul id="more-games"></ul>
       </div>
     </section>
 
-
-    <!-- Shader showcase -->
-    <section class="shaders band" id="shaders">
+    <!-- Shaders: images only, three per row -->
+    <section class="shaders band" id="shaders" data-creature="0.82 0.74 0.42" data-say="all live. touch them.">
       <div class="section-head">
-        <div>
-          <p class="label gold">Shaders</p>
-          <h2 class="deco title">Shaders, running live.</h2>
-        </div>
-        <p class="hint">Written in HLSL for Unity URP. The live ones are ported line by line to WebGL2 for this page; move over each one.</p>
+        <p class="label mono">Shaders</p>
+        <h2 class="title">Shaders</h2>
       </div>
-      <p class="label sub-head">ShaderLab · Unity URP coursework</p>
       <div class="shader-grid">
-        <figure class="shader-tile" data-shader="cylinders">
-          <canvas aria-label="Fake 3D cylinders shader"></canvas>
-          <figcaption>
-            <p class="label gold">Week 2 · Shaping</p>
-            <h3 class="deco">Fake Cylinders</h3>
-            <p>Nine cylinders turning in 3D, drawn on a flat quad with no geometry. Each one is a rectangle plus two ellipses, and only the cap facing you gets painted, colored by which way it has turned.</p>
-            <p class="label src">shaping.shader</p>
-          </figcaption>
-        </figure>
-        <figure class="shader-tile" data-shader="clock">
-          <canvas aria-label="Clock planet shader"></canvas>
-          <figcaption>
-            <p class="label gold">Week 3 · Transformations</p>
-            <h3 class="deco">Clock Planet</h3>
-            <p>A clock with no numbers, set to your local time. The sun is the hour, the moon is the minute, the comet is the second, and the ocean fills clockwise as the hour passes.</p>
-            <p class="label src">week 3 homework.shader</p>
-          </figcaption>
-        </figure>
-        <figure class="shader-tile" data-shader="underwater">
-          <canvas aria-label="Underwater light shader"></canvas>
-          <figcaption>
-            <p class="label gold">Week 4 · Noise</p>
-            <h3 class="deco">Under the Surface</h3>
-            <p>God rays, caustics and three layers of wobbling bubbles, all from value noise and fBm. The light source follows your cursor.</p>
-            <p class="label src">HW_4.shader</p>
-          </figcaption>
-        </figure>
-        <figure class="shader-tile" data-shader="ocean">
-          <canvas aria-label="Ray-marched ocean shader"></canvas>
-          <figcaption>
-            <p class="label gold">Week 13 · Shader languages</p>
-            <h3 class="deco">Ray-marched Ocean</h3>
-            <p>Ported from GLSL to HLSL (from afl_ext's MIT ocean): waves summed with drag, ray-marched between two planes, Schlick Fresnel, cheap atmosphere and ACES tone mapping. Hover to turn the camera.</p>
-            <p class="label src">procedural ocean.shader</p>
-          </figcaption>
-        </figure>
-        <figure class="shader-tile" data-shader="tidal">
-          <canvas aria-label="Tidal Dream image effect on a GeoWorld render"></canvas>
-          <figcaption>
-            <p class="label gold">Week 10 · Image effects</p>
-            <h3 class="deco">Tidal Dream</h3>
-            <p>A full-screen pass that floods the frame: a moving waterline, noise-bent refraction, RGB dispersion and light ribbons. Here it runs over a GeoWorld render; move up and down to set the tide.</p>
-            <p class="label src">TidalDream.shader</p>
-          </figcaption>
-        </figure>
-        <figure class="shader-tile" data-shader="reframe">
-          <canvas aria-label="Color Reframe image effect on Espionage art"></canvas>
-          <figcaption>
-            <p class="label gold">Week 10 · Image effects</p>
-            <h3 class="deco">Color Reframe</h3>
-            <p>The frame becomes a stained-glass collage: tiles refract, swap columns, shift channels and cycle tints. Running over Espionage's lobby art; hover to shuffle harder.</p>
-            <p class="label src">ColorReframe.shader</p>
-          </figcaption>
-        </figure>
-        <figure class="shader-tile wide" data-shader="watercave">
-          <video src="assets/shaderlab/watercave.mp4" poster="assets/shaderlab/watercave-poster.jpg" muted loop playsinline preload="none" aria-label="WaterCave shader showcase recording"></video>
-          <figcaption>
-            <p class="label gold">Final project · Recorded in Unity</p>
-            <h3 class="deco">The Water Draws the Cave</h3>
-            <p>A pitch-black cave that exists only as ink lines, revealed by five beads of light moving through gravity-defying water. Blobs, streams and drops are capsules in one GPU buffer joined by a smooth minimum and ray-marched once. Light inside the water uses the exact integral of 1/d², and each bead's octahedral thickness map draws contour lines on the rock. A ceiling lake mirrors the whole scene, and a smaller mirror plus ray culling took a frame from about 215 ms to 61 ms on integrated graphics.</p>
-            <p class="label src">Water.shader · Field.hlsl · Rock.shader · Lake.shader · Bead.shader · Lens.shader</p>
-          </figcaption>
-        </figure>
-      </div>
-
-      <div class="trans">
-        <div class="trans-head">
-          <p class="label sub-head">Transmutation · team capstone</p>
-          <p class="hint">A first-person game about creatures and ecology. I wrote much of its shader work, especially the dark-tunnel underground, where nothing is visible until something living lights it.</p>
-        </div>
-        <div class="trans-strip">
-          <figure><img src="assets/transmutation/hanging-lake.jpg" alt="Toon hanging lake in the dark tunnels" loading="lazy" /><figcaption><b>CaveHangingLake</b> Upside-down lake with toon ripple bands</figcaption></figure>
-          <figure><img src="assets/transmutation/ceiling-water.jpg" alt="Clear water hanging from the cave ceiling" loading="lazy" /><figcaption><b>CaveHangingWater</b> Clear water draped under rock</figcaption></figure>
-          <figure><img src="assets/transmutation/light-volume.jpg" alt="Hard-edged light volume revealing the cave" loading="lazy" /><figcaption><b>CaveLightVolume</b> Banded light shells clipped by depth</figcaption></figure>
-          <figure><img src="assets/transmutation/strange-water.jpg" alt="Floating blob of strange water" loading="lazy" /><figcaption><b>StrangeWater</b> Toon water with marched light shafts</figcaption></figure>
-          <figure><img src="assets/transmutation/flora.jpg" alt="Field of abstract flowers" loading="lazy" /><figcaption><b>Flora</b> Two-sided petals with color fringes</figcaption></figure>
-        </div>
+        <figure class="shader-tile" data-shader="manifold"><canvas id="sky" aria-label="GeoWorld ManifoldSkybox. Click for combat, hold for victory."></canvas></figure>
+        <figure class="shader-tile" data-shader="cylinders"><canvas aria-label="Fake Cylinders"></canvas></figure>
+        <figure class="shader-tile" data-shader="clock"><canvas aria-label="Clock Planet"></canvas></figure>
+        <figure class="shader-tile" data-shader="underwater"><canvas aria-label="Under the Surface"></canvas></figure>
+        <figure class="shader-tile" data-shader="ocean"><canvas aria-label="Ray-marched Ocean"></canvas></figure>
+        <figure class="shader-tile" data-shader="tidal"><canvas aria-label="Tidal Dream"></canvas></figure>
+        <figure class="shader-tile" data-shader="reframe"><canvas aria-label="Color Reframe"></canvas></figure>
+        <figure class="shader-tile" data-shader="watercave"><video src="assets/shaderlab/watercave.mp4" poster="assets/shaderlab/watercave-poster.jpg" muted loop playsinline preload="none" aria-label="The Water Draws the Cave"></video></figure>
+        <figure class="shader-tile"><img src="assets/transmutation/hanging-lake.jpg" alt="CaveHangingLake" loading="lazy" /></figure>
+        <figure class="shader-tile"><img src="assets/transmutation/ceiling-water.jpg" alt="CaveHangingWater" loading="lazy" /></figure>
+        <figure class="shader-tile"><img src="assets/transmutation/light-volume.jpg" alt="CaveLightVolume" loading="lazy" /></figure>
+        <figure class="shader-tile"><img src="assets/transmutation/flora.jpg" alt="Flora" loading="lazy" /></figure>
       </div>
     </section>
 
     <!-- Research -->
-    <section class="research band" id="research">
+    <section class="research band" id="research" data-creature="-0.72 -0.62 0.55" data-say="hit the bar, I'll sing along">
       <div class="research-text">
-        <p class="label gold">Research · NYU Courant · with Prof. Gizem Kayar</p>
-        <h2 class="deco title">Sound, from physics.</h2>
+        <p class="label mono">Research</p>
+        <h2 class="title">Sound, from <em>physics.</em></h2>
+        <p class="mono kicker">NYU Courant · with Prof. Gizem Kayar · DURF funded</p>
         <p>
           Animated fluids and objects usually get recorded sound effects layered on afterward. I'm working on
           synthesizing that sound directly from the simulation: bubbles, impacts, vibrating surfaces. A
           listening study then tests whether people hear it as real.
         </p>
-        <p class="label dim">2026 – present · DURF funded · SPH · Modal synthesis · Harmonic Fluids</p>
       </div>
       <figure class="research-fig">
         <canvas id="modal" aria-label="Interactive modal synthesis demo"></canvas>
-        <figcaption class="label">Strike the bar anywhere. Where you hit it decides which modes ring.</figcaption>
+        <figcaption class="mono">Strike the bar. Where you hit decides which modes ring.</figcaption>
       </figure>
     </section>
 
-    <!-- Experience as a newspaper -->
-    <section class="gazette band" id="gazette">
-      <header class="masthead">
-        <p class="label">Vol. 4 · New York · Career edition</p>
-        <h2 class="deco">The Daily Dispatch</h2>
-        <p class="label">Games · Graphics · Sound</p>
-      </header>
-      <div class="columns">
-        <article class="lead-story">
-          <p class="label kicker">May – Aug 2026 · VIA Technologies</p>
-          <h3>Intern builds Gaussian Splatting pipeline from raw sensor data</h3>
-          <p>
-            As a Software Engineering Intern on the Edge AI team, Huang assembled an end-to-end 3D reconstruction
-            pipeline from RoboSense Active Camera data: FAST-LIVO SLAM over ROS bags up to 92 GB, a bridge from the
-            sensor's depth format to 16-bit inverse depth, and 3DGS training on CUDA.
-          </p>
-        </article>
-        <article>
-          <p class="label kicker">2025 – now · PGPT Studio</p>
-          <h3>Eight friends, two engines, one jam at a time</h3>
-          <p>
-            Co-founder, lead programmer and game designer of an indie team spread across cities, shipping
-            game-jam games in Unreal and Unity, each one a different kind of play.
-          </p>
-        </article>
-        <article>
-          <p class="label kicker">2025 – now · New York University</p>
-          <h3>TA for Intermediate Game Development</h3>
-          <p>Runs Unity coding labs, debugs student projects and teaches sessions on input and output systems.</p>
-        </article>
-        <aside class="classifieds">
-          <p class="label kicker">Classifieds · Toolkit</p>
-          <p><b>Code</b> C, C++, C#, Python, Java, JavaScript, HLSL / GLSL, CUDA</p>
-          <p><b>Engines</b> Unity, Unreal (C++ / Blueprint), GameMaker, Qt</p>
-          <p><b>Audio</b> Wwise, FMOD, procedural and physically based sound</p>
-          <p><b>Make</b> Blender, Maya, Illustrator, InDesign, Photoshop, Premiere</p>
-        </aside>
+    <!-- Experience -->
+    <section class="experience band" id="experience" data-creature="0.8 0.55 0.6" data-say="he's been busy">
+      <div class="section-head">
+        <p class="label mono">Experience</p>
+        <h2 class="title">Experience</h2>
+      </div>
+      <ol class="xp">
+        <li>
+          <p class="mono when">May – Aug 2026 · VIA Technologies</p>
+          <div>
+            <h3>Software Engineering Intern, Edge AI</h3>
+            <p>Built an end-to-end 3D Gaussian Splatting pipeline from RoboSense Active Camera data: FAST-LIVO SLAM over ROS bags up to 92 GB, depth bridging to 16-bit inverse depth, and 3DGS training on CUDA.</p>
+          </div>
+        </li>
+        <li>
+          <p class="mono when">2025 – now · PGPT Studio</p>
+          <div>
+            <h3>Co-founder, Lead Programmer, Game Designer</h3>
+            <p>An 8-person indie team of college friends across cities, shipping game-jam games in Unreal and Unity, each one a different kind of play.</p>
+          </div>
+        </li>
+        <li>
+          <p class="mono when">2025 – now · New York University</p>
+          <div>
+            <h3>Teaching Assistant, Intermediate Game Development</h3>
+            <p>Runs Unity coding labs, debugs student projects and teaches sessions on input and output systems.</p>
+          </div>
+        </li>
+      </ol>
+      <div class="toolkit">
+        <div><p class="mono">Code</p><p>C, C++, C#, Python, Java, JavaScript, HLSL / GLSL, CUDA</p></div>
+        <div><p class="mono">Engines</p><p>Unity, Unreal (C++ / Blueprint), GameMaker, Qt</p></div>
+        <div><p class="mono">Audio</p><p>Wwise, FMOD, procedural and physically based sound</p></div>
+        <div><p class="mono">Make</p><p>Blender, Maya, Illustrator, InDesign, Photoshop, Premiere</p></div>
       </div>
     </section>
 
-    <!-- Contact on the Espionage board -->
-    <section class="contact" id="contact">
-      <div class="contact-plaque">
-        <p class="label gold">Make contact</p>
-        <h2 class="deco">Let's make something playable.</h2>
-        <div class="contact-links">
-          <a href="mailto:danielhuang0905@outlook.com">danielhuang0905@outlook.com</a>
-          <a href="https://www.linkedin.com/in/yi-kai-huang-694b6330b/" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="https://daniel-huang.itch.io/" target="_blank" rel="noopener">itch.io</a>
-          <a href="https://github.com/DplayerXAX" target="_blank" rel="noopener">GitHub</a>
-        </div>
+    <!-- Contact -->
+    <section class="contact band" id="contact" data-creature="0.45 -0.05 1.25" data-say="write to him! I'll wait here">
+      <p class="label mono">Contact</p>
+      <h2 class="contact-title">Let's make something <em>playable.</em></h2>
+      <div class="contact-links mono">
+        <a href="mailto:danielhuang0905@outlook.com">danielhuang0905@outlook.com</a>
+        <a href="https://www.linkedin.com/in/yi-kai-huang-694b6330b/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://daniel-huang.itch.io/" target="_blank" rel="noopener">itch.io</a>
+        <a href="https://github.com/DplayerXAX" target="_blank" rel="noopener">GitHub</a>
       </div>
     </section>
   </main>
 
-  <footer class="footer label">
+  <footer class="footer mono">
     <span>© 2026 Yi-Kai Huang</span>
-    <span>Art from Espionage 5.0 · Sky from GeoWorld · Shaders from ShaderLab</span>
+    <span id="visit-note"></span>
+    <button id="clear-marks" class="linkish mono">Wipe my marks</button>
   </footer>
 
   <!-- Card detail -->
   <dialog id="card-dialog" class="card-dialog">
-    <button class="close label" aria-label="Close">Close</button>
+    <button class="close mono" aria-label="Close">Close</button>
     <div class="dialog-grid">
       <figure class="media dialog-media"></figure>
       <div class="dialog-body">
-        <p class="label gold" id="d-kind"></p>
-        <h3 class="deco" id="d-title"></h3>
+        <p class="mono kicker" id="d-kind"></p>
+        <h3 id="d-title"></h3>
         <p id="d-summary"></p>
         <dl class="d-meta">
-          <div><dt class="label">Role</dt><dd id="d-roles"></dd></div>
-          <div><dt class="label">Tools</dt><dd id="d-tools"></dd></div>
-          <div><dt class="label">When</dt><dd id="d-year"></dd></div>
+          <div><dt class="mono">Role</dt><dd id="d-roles"></dd></div>
+          <div><dt class="mono">Tools</dt><dd id="d-tools"></dd></div>
+          <div><dt class="mono">When</dt><dd id="d-year"></dd></div>
         </dl>
         <div class="d-links" id="d-links"></div>
       </div>
     </div>
   </dialog>
 
-  <script type="module" src="main.js"></script>
+  <script type="module" src="main.js?v=8"></script>
 </body>
 </html>

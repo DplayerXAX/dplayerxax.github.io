@@ -1,6 +1,8 @@
-import { PROJECTS, MORE_GAMES } from "./data.js";
-import { createSky } from "./sky.js";
-import { initShaderLab } from "./shaderlab.js";
+import { PROJECTS, MORE_GAMES } from "./data.js?v=8";
+import { createSky } from "./sky.js?v=8";
+import { createCreature } from "./creature.js?v=8";
+import { createTrace } from "./trace.js?v=8";
+import { initShaderLab } from "./shaderlab.js?v=8";
 
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const DPR = Math.min(devicePixelRatio || 1, 2);
@@ -96,20 +98,66 @@ soundBtn.addEventListener("click", () => {
 
 /* ================= Hero: GeoWorld sky ================= */
 
-// Short arpeggios in the spirit of GeoWorld's block arpeggiator
-const skyState = document.getElementById("sky-state");
+// ManifoldSkybox now lives in the shader grid; click toggles combat, hold for victory
 const IDLE_ARP = [261.63, 329.63, 392.0, 523.25];
 const COMBAT_ARP = [220.0, 207.65, 174.61, 146.83];
 const VICTORY_ARP = [392.0, 493.88, 587.33, 783.99, 987.77];
 createSky(document.getElementById("sky"), {
-  onToggle(combat) {
-    skyState.textContent = combat ? "Combat · Click for idle · Hold for victory" : "Idle · Click for combat · Hold for victory";
-    (combat ? COMBAT_ARP : IDLE_ARP).forEach((f, i) => audio.strike(f, BELL, 0.5, i * 0.09));
-  },
-  onVictory() {
-    VICTORY_ARP.forEach((f, i) => audio.strike(f, BELL, 0.45, i * 0.11));
+  onToggle(combat) { (combat ? COMBAT_ARP : IDLE_ARP).forEach((f, i) => audio.strike(f, BELL, 0.5, i * 0.09)); },
+  onVictory() { VICTORY_ARP.forEach((f, i) => audio.strike(f, BELL, 0.45, i * 0.11)); },
+});
+
+/* ================= The creature ================= */
+
+const bubble = document.getElementById("bubble");
+let bubbleTimer = 0, creature = null;
+function say(text, ms = 1800) {
+  bubble.textContent = text;
+  bubble.classList.add("on");
+  clearTimeout(bubbleTimer);
+  bubbleTimer = setTimeout(() => bubble.classList.remove("on"), ms);
+}
+creature = createCreature(document.getElementById("world"), {
+  say,
+  onPoke(height) {
+    // It sings a little when touched: higher where you poke higher
+    const f = 220 * Math.pow(2, (height + 1) * 0.75);
+    audio.strike(f, MODES, 0.7);
+    say(["hey!", "ow", "hehe", "again?", "boing", "that tickles", "!!"][Math.floor(Math.random() * 7)], 1200);
   },
 });
+(function followBubble() {
+  requestAnimationFrame(followBubble);
+  const p = creature.headScreen();
+  bubble.style.left = `${p.x}px`;
+  bubble.style.top = `${p.y}px`;
+})();
+
+// First words depend on the visitor's own clock and how often they've come
+let visits = 1;
+try { visits = Number(localStorage.getItem("ykh-visits") || 0) + 1; localStorage.setItem("ykh-visits", visits); } catch (_) {}
+const hour = new Date().getHours();
+const hello = hour < 5 ? "it's late. hi." : hour < 12 ? "good morning :)" : hour < 18 ? "oh, hi!" : "good evening.";
+setTimeout(() => say(visits > 1 ? `you're back! visit #${visits}` : hello, 2600), 900);
+
+/* ================= Visitor traces ================= */
+
+const visitNote = document.getElementById("visit-note");
+const trace = createTrace(document.getElementById("trace"), {
+  onMark(n, x, y) {
+    creature.glance(x, y);
+    audio.strike(660 + Math.random() * 300, BELL, 0.15);
+    if (n === 1) say("you left a mark. it'll stay.", 2200);
+    else if (n % 10 === 0) say(`${n} marks. it's yours now.`, 2000);
+    updateNote();
+  },
+});
+function updateNote() {
+  const n = trace.count();
+  visitNote.textContent = `Visit #${visits}` + (n ? ` · you've left ${n} mark${n > 1 ? "s" : ""} on this page` : "");
+}
+updateNote();
+document.getElementById("clear-marks").addEventListener("click", () => { trace.clear(); updateNote(); say("clean again", 1400); });
 
 initShaderLab();
 
@@ -125,12 +173,13 @@ new IntersectionObserver(([e]) => {
 (function hand() {
   const root = document.getElementById("hand-cards");
   const pad = (n) => String(n).padStart(2, "0");
+  const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
 
   root.innerHTML = PROJECTS.map((p, i) => `
     <button class="card down" data-i="${i}" style="z-index:${i + 1}" aria-label="${p.title}: open details">
       <span class="card-inner">
         <span class="face">
-          <span class="face-top"><span>No. ${pad(i + 1)}</span><span class="suit">${p.suit}</span></span>
+          <span class="face-top"><span class="no">${pad(i + 1)}</span><span class="yr">${p.year}</span></span>
           <span class="window media" data-media="${p.media}"></span>
           <span class="face-title"><span class="ct">${p.title}</span><span class="kind">${p.kind}</span></span>
         </span>
@@ -188,6 +237,7 @@ new IntersectionObserver(([e]) => {
     });
     loadMedia(dlg.querySelector(".dialog-media"), p.media, `${p.media.split("/").pop()} · clip or screenshot`);
     dlg.showModal();
+    say(["good choice", "ooh, that one", "I like this one"][Math.floor(Math.random() * 3)], 1600);
     audio.strike(392, MODES, 0.35);
   });
   dlg.querySelector(".close").addEventListener("click", () => dlg.close());
@@ -203,7 +253,7 @@ new IntersectionObserver(([e]) => {
 (function modalFigure() {
   const cv = document.getElementById("modal");
   const ctx = cv.getContext("2d");
-  const C = { bg: "#1f2123", grid: "#2b2d2f", gold: "#e6d477", cream: "#fbf6da", dim: "#b5a866" };
+  const C = { bg: "#151515", grid: "rgba(243,242,238,0.06)", gold: "#f3f2ee", cream: "#3c6eff", dim: "#9a9a95" };
   let strikeT = -10, strikeX = 0.5, visible = false;
   const t0 = performance.now();
 
@@ -213,6 +263,7 @@ new IntersectionObserver(([e]) => {
     strikeX = Math.min(0.95, Math.max(0.05, (e.clientX - r.left) / r.width));
     strikeT = (performance.now() - t0) / 1000;
     audio.strike(261.63, MODES.map((m, k) => ({ ...m, a: m.a * Math.abs(Math.sin((k + 1) * Math.PI * strikeX)) })), 1);
+    creature && creature.poke(0.8);
   });
 
   function size() {
@@ -238,7 +289,7 @@ new IntersectionObserver(([e]) => {
     for (let y = 0; y < H; y += 28 * d) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
 
     const pad = W * 0.09, len = W - pad * 2;
-    ctx.font = `600 ${11 * d}px "Josefin Sans", sans-serif`;
+    ctx.font = `500 ${11 * d}px "IBM Plex Mono", monospace`;
 
     const barY = H * 0.28;
     ctx.beginPath();
@@ -249,7 +300,7 @@ new IntersectionObserver(([e]) => {
       const px = pad + u * len, py = barY + y * H * 0.09;
       i ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
     }
-    ctx.strokeStyle = C.gold; ctx.lineWidth = 3 * d; ctx.stroke();
+    ctx.strokeStyle = C.gold; ctx.lineWidth = 1.5 * d; ctx.stroke();
     if (age < 0.5) {
       ctx.fillStyle = C.cream;
       ctx.beginPath(); ctx.arc(pad + strikeX * len, barY - 18 * d, 4 * d * (1 - age * 1.6), 0, 7); ctx.fill();
@@ -283,7 +334,7 @@ new IntersectionObserver(([e]) => {
 const io = new IntersectionObserver((entries) => entries.forEach((e) => {
   if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
 }), { threshold: 0.12 });
-document.querySelectorAll(".dossier > *, .section-head, .shader-tile, .research > *, .masthead, .columns > *, .contact-plaque").forEach((el) => {
+document.querySelectorAll(".about > *, .section-head, .research > *, .xp li, .toolkit, .contact-title, .shader-tile").forEach((el) => {
   el.classList.add("reveal");
   io.observe(el);
 });

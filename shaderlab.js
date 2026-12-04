@@ -38,7 +38,7 @@ float ellipse(vec2 uv, vec2 offset, vec2 size) {
 }
 vec2 rot(vec2 v, float a) { float s = sin(a), c = cos(a); return vec2(c * v.x - s * v.y, s * v.x + c * v.y); }
 void main() {
-  vec2 uv = (gl_FragCoord.xy - 0.5 * uRes) / uRes.y * 4.0;
+  vec2 uv = (gl_FragCoord.xy - 0.5 * uRes) / uRes.y * 5.2;
   float xRot = uTime, zRot = uTime;
   uv = rot(uv, zRot);
 

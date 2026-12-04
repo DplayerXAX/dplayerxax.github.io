@@ -391,7 +391,7 @@ export function createSky(canvas, { onToggle, onVictory } = {}) {
     if (wantClear && !state.victoryFired) { state.victoryFired = true; onVictory && onVictory(); }
     if (!state.holding) state.victoryFired = false;
     state.clear += (wantClear - state.clear) * (wantClear ? 0.035 : 0.02);
-    state.combat += (state.combatTarget - state.combat) * 0.03;
+    state.combat += (state.combatTarget - state.combat) * 0.07;
 
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.uniform2f(U.uRes, canvas.width, canvas.height);
