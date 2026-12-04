@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=12" />
+  <link rel="stylesheet" href="style.css?v=13" />
   <script type="importmap">
     { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
   </script>
@@ -23,10 +23,10 @@
     <a href="#top" class="brand">ykh<span class="dot"></span></a>
     <div class="nav-links mono">
       <a href="#about">About</a>
+      <a href="#experience">Experience</a>
       <a href="#hand">Work</a>
       <a href="#shaders">Shaders</a>
       <a href="#research">Research</a>
-      <a href="#experience">Experience</a>
       <a href="#contact">Contact</a>
     </div>
     <button id="sound-toggle" class="sound mono" aria-pressed="false">Sound off</button>
@@ -60,7 +60,43 @@
           <div><dt class="mono">Resume</dt><dd><a href="assets/resume.pdf" target="_blank" rel="noopener">resume.pdf</a></dd></div>
         </dl>
       </div>
-      <figure class="media avatar" data-media="assets/avatar" data-label="avatar"></figure>
+    </section>
+
+    <!-- Experience -->
+    <section class="experience band" id="experience" data-creature="0.8 0.55 0.6" data-say="he's been busy">
+      <div class="section-head">
+        <p class="label mono">Experience</p>
+        <h2 class="title">Experience</h2>
+      </div>
+      <ol class="xp">
+        <li data-imgs="assets/experience/via.jpg">
+          <p class="mono when">May – Aug 2026 · VIA Technologies</p>
+          <div>
+            <h3>Software Engineering Intern, Edge AI</h3>
+            <p>Built an end-to-end 3D Gaussian Splatting pipeline from RoboSense Active Camera data: FAST-LIVO SLAM over ROS bags up to 92 GB, depth bridging to 16-bit inverse depth, and 3DGS training on CUDA.</p>
+          </div>
+        </li>
+        <li data-imgs="assets/experience/pgpt-1.jpg assets/experience/pgpt-2.jpg">
+          <p class="mono when">2025 – now · PGPT Studio</p>
+          <div>
+            <h3>Co-founder, Lead Programmer, Game Designer</h3>
+            <p>An 8-person indie team of college friends across cities, shipping game-jam games in Unreal and Unity, each one a different kind of play.</p>
+          </div>
+        </li>
+        <li>
+          <p class="mono when">2025 – now · New York University</p>
+          <div>
+            <h3>Teaching Assistant, Intermediate Game Development</h3>
+            <p>Runs Unity coding labs, debugs student projects and teaches sessions on input and output systems.</p>
+          </div>
+        </li>
+      </ol>
+      <div class="toolkit">
+        <div><p class="mono">Code</p><p>C, C++, C#, Python, Java, JavaScript, HLSL / GLSL, CUDA</p></div>
+        <div><p class="mono">Engines</p><p>Unity, Unreal (C++ / Blueprint), GameMaker, Qt</p></div>
+        <div><p class="mono">Audio</p><p>Wwise, FMOD, procedural and physically based sound</p></div>
+        <div><p class="mono">Make</p><p>Blender, Maya, Illustrator, InDesign, Photoshop, Premiere</p></div>
+      </div>
     </section>
 
     <!-- Work -->
@@ -115,44 +151,6 @@
       </figure>
     </section>
 
-    <!-- Experience -->
-    <section class="experience band" id="experience" data-creature="0.8 0.55 0.6" data-say="he's been busy">
-      <div class="section-head">
-        <p class="label mono">Experience</p>
-        <h2 class="title">Experience</h2>
-      </div>
-      <ol class="xp">
-        <li data-imgs="assets/experience/via.jpg">
-          <p class="mono when">May – Aug 2026 · VIA Technologies</p>
-          <div>
-            <h3>Software Engineering Intern, Edge AI</h3>
-            <p>Built an end-to-end 3D Gaussian Splatting pipeline from RoboSense Active Camera data: FAST-LIVO SLAM over ROS bags up to 92 GB, depth bridging to 16-bit inverse depth, and 3DGS training on CUDA.</p>
-          </div>
-        </li>
-        <li data-imgs="assets/experience/pgpt-1.jpg assets/experience/pgpt-2.jpg">
-          <p class="mono when">2025 – now · PGPT Studio</p>
-          <div>
-            <h3>Co-founder, Lead Programmer, Game Designer</h3>
-            <p>An 8-person indie team of college friends across cities, shipping game-jam games in Unreal and Unity, each one a different kind of play.</p>
-          </div>
-        </li>
-        <li>
-          <p class="mono when">2025 – now · New York University</p>
-          <div>
-            <h3>Teaching Assistant, Intermediate Game Development</h3>
-            <p>Runs Unity coding labs, debugs student projects and teaches sessions on input and output systems.</p>
-          </div>
-        </li>
-      </ol>
-      <div class="toolkit">
-        <div><p class="mono">Code</p><p>C, C++, C#, Python, Java, JavaScript, HLSL / GLSL, CUDA</p></div>
-        <div><p class="mono">Engines</p><p>Unity, Unreal (C++ / Blueprint), GameMaker, Qt</p></div>
-        <div><p class="mono">Audio</p><p>Wwise, FMOD, procedural and physically based sound</p></div>
-        <div><p class="mono">Make</p><p>Blender, Maya, Illustrator, InDesign, Photoshop, Premiere</p></div>
-      </div>
-      <div class="xp-float" aria-hidden="true"></div>
-    </section>
-
     <!-- Contact -->
     <section class="contact band" id="contact" data-creature="0.45 -0.05 1.25" data-say="Feel free to contact! I'll wait here">
       <p class="label mono">Contact</p>
@@ -191,6 +189,6 @@
     </div>
   </dialog>
 
-  <script type="module" src="main.js?v=12"></script>
+  <script type="module" src="main.js?v=13"></script>
 </body>
 </html>

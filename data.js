@@ -6,6 +6,18 @@ const ITCH = (id) => `https://img.itch.zone/${id}/315x250%23c`;
 
 export const PROJECTS = [
   {
+    id: "via-3dgs",
+    title: "3DGS Pipeline",
+    year: "VIA · 2026",
+    kind: "3D Gaussian Splatting reconstruction",
+    roles: ["SWE intern, Edge AI"],
+    tools: ["SLAM", "ROS", "PyTorch / CUDA"],
+    media: "assets/experience/via",
+    summary:
+      "End-to-end reconstruction from RoboSense Active Camera data: FAST-LIVO SLAM on 44–92 GB ROS bags, depth-format bridging, and Gaussian Splatting training.",
+    links: [],
+  },
+  {
     id: "espionage",
     title: "Espionage 5.0",
     year: "High school – now",
@@ -77,18 +89,6 @@ export const PROJECTS = [
     media: "assets/projects/ommetaphobia",
     summary: "Blink, and there's a new world. Webcam face and eye tracking drive the core mechanic.",
     links: [{ label: "itch.io", href: "https://daniel-huang.itch.io/ommetaphobia" }],
-  },
-  {
-    id: "via-3dgs",
-    title: "3DGS Pipeline",
-    year: "VIA · 2026",
-    kind: "3D Gaussian Splatting reconstruction",
-    roles: ["SWE intern, Edge AI"],
-    tools: ["SLAM", "ROS", "PyTorch / CUDA"],
-    media: "assets/projects/via-3dgs",
-    summary:
-      "End-to-end reconstruction from RoboSense Active Camera data: FAST-LIVO SLAM on 44–92 GB ROS bags, depth-format bridging, and Gaussian Splatting training.",
-    links: [],
   },
 ];
 
