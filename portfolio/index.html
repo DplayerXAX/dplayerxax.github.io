@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="portfolio.css?v=1" />
+  <link rel="stylesheet" href="portfolio.css?v=2" />
 </head>
 <body>
   <nav class="nav">
@@ -30,22 +30,244 @@
     </p>
 
     <ol class="index" id="index">
-      <li><a href="#via-3dgs"><span class="n mono">01</span>3D Gaussian Splatting Pipeline<span class="t mono">Reconstruction · Python / CUDA</span></a></li>
-      <li><a href="#transmutation"><span class="n mono">02</span>Transmutation<span class="t mono">Shaders · Unity URP / HLSL</span></a></li>
-      <li><a href="#shaders"><span class="n mono">03</span>Shader Studies<span class="t mono">Real-time rendering · HLSL / GLSL</span></a></li>
-      <li><a href="#physical-sim"><span class="n mono">04</span>Physical Simulator<span class="t mono">Simulation · C++ / Qt</span></a></li>
-      <li><a href="#research"><span class="n mono">05</span>Sound from Physics<span class="t mono">Research · NYU Courant</span></a></li>
-      <li><a href="#geo-world"><span class="n mono">06</span>Geo World<span class="t mono">Game · Unity / Wwise</span></a></li>
-      <li><a href="#espionage"><span class="n mono">07</span>Espionage 5.0<span class="t mono">Game · Unity / Networking</span></a></li>
-      <li><a href="#conciliation"><span class="n mono">08</span>Conciliation<span class="t mono">Game jam · Unity / Win32</span></a></li>
+      <li><a href="#transmutation"><span class="n mono">01</span>Transmutation<span class="t mono">Shaders · Unity URP / HLSL</span></a></li>
+      <li><a href="#shaders"><span class="n mono">02</span>Shader Studies<span class="t mono">Real-time rendering · HLSL / GLSL</span></a></li>
+      <li><a href="#physical-sim"><span class="n mono">03</span>Physical Simulator<span class="t mono">Simulation · C++ / Qt</span></a></li>
+      <li><a href="#research"><span class="n mono">04</span>Sound from Physics<span class="t mono">Research · NYU Courant</span></a></li>
+      <li><a href="#geo-world"><span class="n mono">05</span>Geo World<span class="t mono">Team game · Unity / Wwise</span></a></li>
+      <li><a href="#espionage"><span class="n mono">06</span>Espionage 5.0<span class="t mono">Game · Unity / Networking</span></a></li>
+      <li><a href="#conciliation"><span class="n mono">07</span>Conciliation<span class="t mono">Game jam · Unity / Win32</span></a></li>
+      <li><a href="#via-3dgs"><span class="n mono">08</span>3D Gaussian Splatting Pipeline<span class="t mono">Reconstruction · Python / CUDA</span></a></li>
     </ol>
   </header>
 
   <main>
     <!-- 01 -->
-    <article class="work" id="via-3dgs">
+    <article class="work" id="transmutation">
       <header class="work-head">
         <p class="n mono">01</p>
+        <h2>Transmutation</h2>
+        <dl class="meta">
+          <div><dt class="mono">Context</dt><dd>Team capstone game, NYU Game Center</dd></div>
+          <div><dt class="mono">When</dt><dd>2026</dd></div>
+          <div><dt class="mono">Role</dt><dd>Graphics programmer, shader author</dd></div>
+          <div><dt class="mono">Tools</dt><dd>Unity URP, HLSL, Shader Graph, Wwise</dd></div>
+        </dl>
+      </header>
+      <div class="work-body">
+        <p>
+          A first-person game about creatures, ecology and transformation. I owned much of the game's look:
+          an underground world that is almost entirely dark, where water and living light reveal a cave drawn
+          only in ink lines.
+        </p>
+        <h3>What I did</h3>
+        <ul>
+          <li>Wrote the cave and water shaders: a hanging lake, light leaking through a water ceiling, and stylized "strange water" surfaces.</li>
+          <li>Built volumetric light shafts that read as living light in a dark tunnel.</li>
+          <li>Made the flora shaders that glow and react inside the underground scenes.</li>
+        </ul>
+        <div class="gallery g3">
+          <figure><img src="../assets/transmutation/hanging-lake.jpg" alt="Hanging lake in the cave" loading="lazy" /><figcaption class="mono">Hanging lake</figcaption></figure>
+          <figure><img src="../assets/transmutation/light-volume.jpg" alt="Volumetric light in the tunnel" loading="lazy" /><figcaption class="mono">Light volume</figcaption></figure>
+          <figure><img src="../assets/transmutation/ceiling-water.jpg" alt="Water ceiling" loading="lazy" /><figcaption class="mono">Water ceiling</figcaption></figure>
+          <figure><img src="../assets/transmutation/strange-water.jpg" alt="Strange water surface" loading="lazy" /><figcaption class="mono">Strange water</figcaption></figure>
+          <figure><img src="../assets/transmutation/flora.jpg" alt="Glowing flora" loading="lazy" /><figcaption class="mono">Flora</figcaption></figure>
+          <figure><img src="../assets/projects/transmutation.jpg" alt="Transmutation scene" loading="lazy" /><figcaption class="mono">In game</figcaption></figure>
+        </div>
+      </div>
+    </article>
+
+    <!-- 02 -->
+    <article class="work" id="shaders">
+      <header class="work-head">
+        <p class="n mono">02</p>
+        <h2>Shader Studies</h2>
+        <dl class="meta">
+          <div><dt class="mono">Context</dt><dd>ShaderLab coursework and personal projects</dd></div>
+          <div><dt class="mono">When</dt><dd>2025 – 2026</dd></div>
+          <div><dt class="mono">Role</dt><dd>Solo</dd></div>
+          <div><dt class="mono">Tools</dt><dd>Unity, HLSL, GLSL / WebGL2, Blender</dd></div>
+        </dl>
+      </header>
+      <div class="work-body">
+        <figure class="hero-shot"><img src="../assets/shaderlab/angel-ruins.jpg" alt="Angel in Ruins, Blender render: a statue lit by stained-glass light shafts" /><figcaption class="mono">Angel in Ruins · Blender render</figcaption></figure>
+        <p>
+          Real-time shaders and offline renders. Each shader was built to answer one question: how far can
+          raymarching, noise and stylized lighting go inside a single pass? Several of them run live in WebGL on my homepage, ported
+          by hand from Unity HLSL.
+        </p>
+        <ul>
+          <li><b>The Water Draws the Cave</b>: raymarched water whose caustics outline the surrounding rock.</li>
+          <li><b>Toon Water</b> and <b>Mind Surf</b>: stylized surfaces built from layered noise and banded lighting.</li>
+          <li><b>Painted Sky</b> and <b>Manifold Skybox</b> (Geo World): procedural skies with idle, combat and victory states.</li>
+          <li><b>Angel in Ruins</b> (above): a Blender lighting study of stained-glass light shafts, dust and wet stone.</li>
+        </ul>
+        <div class="gallery g2">
+          <figure><video src="../assets/shaderlab/watercave.mp4" poster="../assets/shaderlab/watercave-poster.jpg" muted loop playsinline preload="none" controls></video><figcaption class="mono">The Water Draws the Cave</figcaption></figure>
+          <figure><video src="../assets/shaderlab/toon-water.mp4" poster="../assets/shaderlab/toon-water.jpg" muted loop playsinline preload="none" controls></video><figcaption class="mono">Toon Water</figcaption></figure>
+          <figure><video src="../assets/shaderlab/mind-surf.mp4" poster="../assets/shaderlab/mind-surf.jpg" muted loop playsinline preload="none" controls></video><figcaption class="mono">Mind Surf</figcaption></figure>
+          <figure><video src="../assets/shaderlab/painted-sky.mp4" poster="../assets/shaderlab/painted-sky.jpg" muted loop playsinline preload="none" controls></video><figcaption class="mono">Painted Sky</figcaption></figure>
+        </div>
+        <p class="links"><a href="../#shaders">Live WebGL versions on my homepage &rarr;</a></p>
+      </div>
+    </article>
+
+    <!-- 03 -->
+    <article class="work" id="physical-sim">
+      <header class="work-head">
+        <p class="n mono">03</p>
+        <h2>Physical Simulator</h2>
+        <dl class="meta">
+          <div><dt class="mono">Context</dt><dd>Personal project</dd></div>
+          <div><dt class="mono">When</dt><dd>2026</dd></div>
+          <div><dt class="mono">Role</dt><dd>Solo developer</dd></div>
+          <div><dt class="mono">Tools</dt><dd>C++, Qt, OpenGL</dd></div>
+        </dl>
+      </header>
+      <div class="work-body">
+        <p>
+          A desktop physics sandbox written from scratch. Rigid boxes, spheres and ramps share a scene with
+          tetrahedral soft bodies, so you can see how the two models behave when they collide.
+        </p>
+        <h3>What I did</h3>
+        <ul>
+          <li>Implemented rigid body dynamics with contact, per-object friction and restitution.</li>
+          <li>Implemented tetrahedral soft bodies and a choice of integrators (Verlet and others) to compare stability.</li>
+          <li>Built debug views that draw edges and tetrahedra, and a Qt interface for editing scenes and parameters.</li>
+        </ul>
+        <div class="gallery g1">
+          <figure><img src="../assets/projects/physical-sim.jpg" alt="Physical simulator, rigid and soft bodies" loading="lazy" /></figure>
+        </div>
+      </div>
+    </article>
+
+    <!-- 04 -->
+    <article class="work" id="research">
+      <header class="work-head">
+        <p class="n mono">04</p>
+        <h2>Sound from Physics</h2>
+        <dl class="meta">
+          <div><dt class="mono">Context</dt><dd>Undergraduate research, NYU Courant</dd></div>
+          <div><dt class="mono">Advisor</dt><dd>Prof. Gizem Kayar · DURF funded</dd></div>
+          <div><dt class="mono">Status</dt><dd>In progress</dd></div>
+          <div><dt class="mono">Tools</dt><dd>SPH simulation, modal synthesis, C++ / Python</dd></div>
+        </dl>
+      </header>
+      <div class="work-body">
+        <p>
+          Animated fluids and objects usually get recorded sound effects layered on afterward. This project
+          synthesizes that sound directly from the simulation: bubbles, impacts and vibrating surfaces. A
+          listening study then tests whether people hear the result as real.
+        </p>
+        <ul>
+          <li>Modal synthesis: an object's sound is a sum of damped resonant modes, and where you strike it decides which modes ring.</li>
+          <li>Coupling sound events to an SPH fluid simulation.</li>
+        </ul>
+        <div class="gallery g1">
+          <figure class="link-tile wide"><a href="../#research"><span class="mono">Interactive demo</span><b>Strike the bar on my homepage &rarr;</b></a></figure>
+        </div>
+      </div>
+    </article>
+
+    <!-- 05 -->
+    <article class="work" id="geo-world">
+      <header class="work-head">
+        <p class="n mono">05</p>
+        <h2>Geo World</h2>
+        <dl class="meta">
+          <div><dt class="mono">Context</dt><dd>Team game, in development</dd></div>
+          <div><dt class="mono">Team</dt><dd>4 people: 3 programmers, 1 artist</dd></div>
+          <div><dt class="mono">Role</dt><dd>Lead programmer; sole author of music, SFX and shaders</dd></div>
+          <div><dt class="mono">Tools</dt><dd>Unity, C#, HLSL, Wwise</dd></div>
+        </dl>
+      </header>
+      <div class="work-body">
+        <p>
+          A tower defense roguelike where you defend by building geometry. You construct paths and structures
+          to hold off enemies, and the same structures form a visual and musical composition, so strategy,
+          spatial reasoning and expression happen in one act. The tutorial and first two levels are playable.
+        </p>
+        <h3>What I did</h3>
+        <ul>
+          <li>Lead programmer on a team of three: owned the core architecture and gameplay systems, including units that pathfind across every face of the placed blocks, not just the ground.</li>
+          <li>All music and sound effects, built as interactive audio in Wwise so the player's structures drive notes and arpeggios in time.</li>
+          <li>All shaders, including the Manifold Skybox and Painted Sky with idle, combat and victory states.</li>
+        </ul>
+        <div class="gallery g1">
+          <figure><img src="../assets/projects/geo-anim.gif" alt="Geo World gameplay" loading="lazy" /></figure>
+        </div>
+        <div class="gallery g2">
+          <figure><img src="https://img.itch.zone/aW1hZ2UvNDg5OTc1MC8yOTI5MTExMi5wbmc=/original/arodaH.png" alt="Geo World screenshot" loading="lazy" referrerpolicy="no-referrer" /></figure>
+          <figure><img src="https://img.itch.zone/aW1hZ2UvNDg5OTc1MC8zMDM5NTU1Mi5wbmc=/original/9WL9Qj.png" alt="Geo World screenshot" loading="lazy" referrerpolicy="no-referrer" /></figure>
+          <figure><img src="../assets/projects/geo-3.png" alt="Geo World screenshot" loading="lazy" /></figure>
+          <figure><img src="../assets/projects/geo-4.png" alt="Geo World screenshot" loading="lazy" /></figure>
+        </div>
+        <p class="links"><a href="https://daniel-huang.itch.io/geo-world" target="_blank" rel="noopener">Play on itch.io &rarr;</a></p>
+      </div>
+    </article>
+
+    <!-- 06 -->
+    <article class="work" id="espionage">
+      <header class="work-head">
+        <p class="n mono">06</p>
+        <h2>Espionage 5.0</h2>
+        <dl class="meta">
+          <div><dt class="mono">Context</dt><dd>Personal project, high school to now</dd></div>
+          <div><dt class="mono">Role</dt><dd>Designer, programmer, artist</dd></div>
+          <div><dt class="mono">Tools</dt><dd>Unity, C#, networking, Illustrator</dd></div>
+        </dl>
+      </header>
+      <div class="work-body">
+        <p>
+          A spy card game I first designed on paper in high school and have kept iterating for years. Version
+          5.0 is a 3D, turn-based online multiplayer game released on itch.io. It shows how I work: start from
+          a rule set, playtest, and rebuild until the systems hold up.
+        </p>
+        <ul>
+          <li>Carried the design from a printed board game into a networked 3D game.</li>
+          <li>Designed the cards, board and identity art in an Art Deco style.</li>
+        </ul>
+        <div class="gallery g3">
+          <figure><img src="../assets/experience/espionage.jpg" alt="Espionage 5.0 3D board" loading="lazy" /><figcaption class="mono">3D board</figcaption></figure>
+          <figure><img src="../assets/espionage/playboard.jpg" alt="Espionage play board" loading="lazy" /><figcaption class="mono">Play board</figcaption></figure>
+          <figure><img src="../assets/espionage/id-card.jpg" alt="Espionage ID card" loading="lazy" /><figcaption class="mono">ID card</figcaption></figure>
+        </div>
+        <p class="links"><a href="https://daniel-huang.itch.io/espionage5-0" target="_blank" rel="noopener">Play on itch.io &rarr;</a></p>
+      </div>
+    </article>
+
+    <!-- 07 -->
+    <article class="work" id="conciliation">
+      <header class="work-head">
+        <p class="n mono">07</p>
+        <h2>Conciliation</h2>
+        <dl class="meta">
+          <div><dt class="mono">Context</dt><dd>Scream Jam</dd></div>
+          <div><dt class="mono">Role</dt><dd>Team lead (7 people), lead programmer, designer</dd></div>
+          <div><dt class="mono">Tools</dt><dd>Unity, C#, Win32 API</dd></div>
+        </dl>
+      </header>
+      <div class="work-body">
+        <p>
+          A psychological horror game about mixing drinks for lives, which reaches outside its own window. The
+          game uses Windows system calls to spawn, move and re-render its windows on your desktop.
+        </p>
+        <h3>What I did</h3>
+        <ul>
+          <li>Led a 7-person team through the jam: scope, task planning and integration.</li>
+          <li>Implemented window manipulation with the Win32 API: creating, moving and controlling how game windows render.</li>
+          <li>Built mouse-gesture input, file tracking, gameplay logic and scenes.</li>
+        </ul>
+        <div class="gallery g1">
+          <figure><img src="https://img.itch.zone/aW1nLzE4Mjk2NzA1LnBuZw==/315x250%23c/Dn%2BK6a.png" alt="Conciliation cover" loading="lazy" referrerpolicy="no-referrer" class="small" /></figure>
+        </div>
+        <p class="links"><a href="https://daniel-huang.itch.io/mixology" target="_blank" rel="noopener">Play on itch.io &rarr;</a></p>
+      </div>
+    </article>
+    <!-- 08 -->
+    <article class="work" id="via-3dgs">
+      <header class="work-head">
+        <p class="n mono">08</p>
         <h2>3D Gaussian Splatting Pipeline</h2>
         <dl class="meta">
           <div><dt class="mono">Context</dt><dd>VIA Technologies, Edge AI internship</dd></div>
@@ -80,224 +302,6 @@
       </div>
     </article>
 
-    <!-- 02 -->
-    <article class="work" id="transmutation">
-      <header class="work-head">
-        <p class="n mono">02</p>
-        <h2>Transmutation</h2>
-        <dl class="meta">
-          <div><dt class="mono">Context</dt><dd>Team capstone game, NYU Game Center</dd></div>
-          <div><dt class="mono">When</dt><dd>2026</dd></div>
-          <div><dt class="mono">Role</dt><dd>Graphics programmer, shader author</dd></div>
-          <div><dt class="mono">Tools</dt><dd>Unity URP, HLSL, Shader Graph, Wwise</dd></div>
-        </dl>
-      </header>
-      <div class="work-body">
-        <p>
-          A first-person game about creatures, ecology and transformation. I owned much of the game's look:
-          an underground world that is almost entirely dark, where water and living light reveal a cave drawn
-          only in ink lines.
-        </p>
-        <h3>What I did</h3>
-        <ul>
-          <li>Wrote the cave and water shaders: a hanging lake, light leaking through a water ceiling, and stylized "strange water" surfaces.</li>
-          <li>Built volumetric light shafts that read as living light in a dark tunnel.</li>
-          <li>Made the flora shaders that glow and react inside the underground scenes.</li>
-        </ul>
-        <div class="gallery g3">
-          <figure><img src="../assets/transmutation/hanging-lake.jpg" alt="Hanging lake in the cave" loading="lazy" /><figcaption class="mono">Hanging lake</figcaption></figure>
-          <figure><img src="../assets/transmutation/light-volume.jpg" alt="Volumetric light in the tunnel" loading="lazy" /><figcaption class="mono">Light volume</figcaption></figure>
-          <figure><img src="../assets/transmutation/ceiling-water.jpg" alt="Water ceiling" loading="lazy" /><figcaption class="mono">Water ceiling</figcaption></figure>
-          <figure><img src="../assets/transmutation/strange-water.jpg" alt="Strange water surface" loading="lazy" /><figcaption class="mono">Strange water</figcaption></figure>
-          <figure><img src="../assets/transmutation/flora.jpg" alt="Glowing flora" loading="lazy" /><figcaption class="mono">Flora</figcaption></figure>
-          <figure><img src="../assets/projects/transmutation.jpg" alt="Transmutation scene" loading="lazy" /><figcaption class="mono">In game</figcaption></figure>
-        </div>
-      </div>
-    </article>
-
-    <!-- 03 -->
-    <article class="work" id="shaders">
-      <header class="work-head">
-        <p class="n mono">03</p>
-        <h2>Shader Studies</h2>
-        <dl class="meta">
-          <div><dt class="mono">Context</dt><dd>ShaderLab coursework and personal projects</dd></div>
-          <div><dt class="mono">When</dt><dd>2025 – 2026</dd></div>
-          <div><dt class="mono">Role</dt><dd>Solo</dd></div>
-          <div><dt class="mono">Tools</dt><dd>Unity, HLSL, GLSL / WebGL2, Blender</dd></div>
-        </dl>
-      </header>
-      <div class="work-body">
-        <p>
-          A set of real-time shaders, each built to answer one question: how far can raymarching, noise and
-          stylized lighting go inside a single pass? Several of them run live in WebGL on my homepage, ported
-          by hand from Unity HLSL.
-        </p>
-        <ul>
-          <li><b>The Water Draws the Cave</b>: raymarched water whose caustics outline the surrounding rock.</li>
-          <li><b>Toon Water</b> and <b>Mind Surf</b>: stylized surfaces built from layered noise and banded lighting.</li>
-          <li><b>Painted Sky</b> and <b>Manifold Skybox</b> (Geo World): procedural skies with idle, combat and victory states.</li>
-          <li><b>Angel in Ruins</b>: a Blender lighting and composition study.</li>
-        </ul>
-        <div class="gallery g3">
-          <figure><video src="../assets/shaderlab/watercave.mp4" poster="../assets/shaderlab/watercave-poster.jpg" muted loop playsinline preload="none" controls></video><figcaption class="mono">The Water Draws the Cave</figcaption></figure>
-          <figure><video src="../assets/shaderlab/toon-water.mp4" poster="../assets/shaderlab/toon-water.jpg" muted loop playsinline preload="none" controls></video><figcaption class="mono">Toon Water</figcaption></figure>
-          <figure><video src="../assets/shaderlab/mind-surf.mp4" poster="../assets/shaderlab/mind-surf.jpg" muted loop playsinline preload="none" controls></video><figcaption class="mono">Mind Surf</figcaption></figure>
-          <figure><video src="../assets/shaderlab/painted-sky.mp4" poster="../assets/shaderlab/painted-sky.jpg" muted loop playsinline preload="none" controls></video><figcaption class="mono">Painted Sky</figcaption></figure>
-          <figure><img src="../assets/shaderlab/angel-ruins.jpg" alt="Angel in ruins, Blender render" loading="lazy" /><figcaption class="mono">Angel in Ruins · Blender</figcaption></figure>
-          <figure class="link-tile"><a href="../#shaders"><span class="mono">Live WebGL versions</span><b>Open on homepage &rarr;</b></a></figure>
-        </div>
-      </div>
-    </article>
-
-    <!-- 04 -->
-    <article class="work" id="physical-sim">
-      <header class="work-head">
-        <p class="n mono">04</p>
-        <h2>Physical Simulator</h2>
-        <dl class="meta">
-          <div><dt class="mono">Context</dt><dd>Personal project</dd></div>
-          <div><dt class="mono">When</dt><dd>2026</dd></div>
-          <div><dt class="mono">Role</dt><dd>Solo developer</dd></div>
-          <div><dt class="mono">Tools</dt><dd>C++, Qt, OpenGL</dd></div>
-        </dl>
-      </header>
-      <div class="work-body">
-        <p>
-          A desktop physics sandbox written from scratch. Rigid boxes, spheres and ramps share a scene with
-          tetrahedral soft bodies, so you can see how the two models behave when they collide.
-        </p>
-        <h3>What I did</h3>
-        <ul>
-          <li>Implemented rigid body dynamics with contact, per-object friction and restitution.</li>
-          <li>Implemented tetrahedral soft bodies and a choice of integrators (Verlet and others) to compare stability.</li>
-          <li>Built debug views that draw edges and tetrahedra, and a Qt interface for editing scenes and parameters.</li>
-        </ul>
-        <div class="gallery g1">
-          <figure><img src="../assets/projects/physical-sim.jpg" alt="Physical simulator, rigid and soft bodies" loading="lazy" /></figure>
-        </div>
-      </div>
-    </article>
-
-    <!-- 05 -->
-    <article class="work" id="research">
-      <header class="work-head">
-        <p class="n mono">05</p>
-        <h2>Sound from Physics</h2>
-        <dl class="meta">
-          <div><dt class="mono">Context</dt><dd>Undergraduate research, NYU Courant</dd></div>
-          <div><dt class="mono">Advisor</dt><dd>Prof. Gizem Kayar · DURF funded</dd></div>
-          <div><dt class="mono">Status</dt><dd>In progress</dd></div>
-          <div><dt class="mono">Tools</dt><dd>SPH simulation, modal synthesis, C++ / Python</dd></div>
-        </dl>
-      </header>
-      <div class="work-body">
-        <p>
-          Animated fluids and objects usually get recorded sound effects layered on afterward. This project
-          synthesizes that sound directly from the simulation: bubbles, impacts and vibrating surfaces. A
-          listening study then tests whether people hear the result as real.
-        </p>
-        <ul>
-          <li>Modal synthesis: an object's sound is a sum of damped resonant modes, and where you strike it decides which modes ring.</li>
-          <li>Coupling sound events to an SPH fluid simulation.</li>
-        </ul>
-        <div class="gallery g1">
-          <figure class="link-tile wide"><a href="../#research"><span class="mono">Interactive demo</span><b>Strike the bar on my homepage &rarr;</b></a></figure>
-        </div>
-      </div>
-    </article>
-
-    <!-- 06 -->
-    <article class="work" id="geo-world">
-      <header class="work-head">
-        <p class="n mono">06</p>
-        <h2>Geo World</h2>
-        <dl class="meta">
-          <div><dt class="mono">Context</dt><dd>Personal game</dd></div>
-          <div><dt class="mono">When</dt><dd>2026</dd></div>
-          <div><dt class="mono">Role</dt><dd>Solo: design, code, shaders, audio</dd></div>
-          <div><dt class="mono">Tools</dt><dd>Unity, C#, HLSL, Wwise</dd></div>
-        </dl>
-      </header>
-      <div class="work-body">
-        <p>
-          A musical grid strategy game. You place blocks, and a unit pathfinds across their surfaces, walking
-          up walls and over edges. Each block type drives an arpeggiator, so building a level is also composing
-          a song.
-        </p>
-        <h3>What I did</h3>
-        <ul>
-          <li>Surface pathfinding across all faces of a voxel grid, not just the ground plane.</li>
-          <li>Interactive music in Wwise: the unit's route triggers notes and arpeggios in time.</li>
-          <li>The Manifold Skybox and Painted Sky shaders, with idle, combat and victory states.</li>
-        </ul>
-        <div class="gallery g3">
-          <figure><img src="../assets/projects/geo-world.jpg" alt="Geo World level" loading="lazy" /></figure>
-          <figure><img src="../assets/shaderlab/geoworld-village.jpg" alt="Geo World village" loading="lazy" /></figure>
-          <figure><img src="../assets/shaderlab/geoworld-fields.jpg" alt="Geo World fields" loading="lazy" /></figure>
-        </div>
-        <p class="links"><a href="https://daniel-huang.itch.io/geo-world" target="_blank" rel="noopener">Play on itch.io &rarr;</a></p>
-      </div>
-    </article>
-
-    <!-- 07 -->
-    <article class="work" id="espionage">
-      <header class="work-head">
-        <p class="n mono">07</p>
-        <h2>Espionage 5.0</h2>
-        <dl class="meta">
-          <div><dt class="mono">Context</dt><dd>Personal project, high school to now</dd></div>
-          <div><dt class="mono">Role</dt><dd>Designer, programmer, artist</dd></div>
-          <div><dt class="mono">Tools</dt><dd>Unity, C#, networking, Illustrator</dd></div>
-        </dl>
-      </header>
-      <div class="work-body">
-        <p>
-          A spy card game I first designed on paper in high school and have kept iterating for years. Version
-          5.0 is a 3D, turn-based online multiplayer game released on itch.io. It shows how I work: start from
-          a rule set, playtest, and rebuild until the systems hold up.
-        </p>
-        <ul>
-          <li>Carried the design from a printed board game into a networked 3D game.</li>
-          <li>Designed the cards, board and identity art in an Art Deco style.</li>
-        </ul>
-        <div class="gallery g3">
-          <figure><img src="../assets/experience/espionage.jpg" alt="Espionage 5.0 3D board" loading="lazy" /><figcaption class="mono">3D board</figcaption></figure>
-          <figure><img src="../assets/espionage/playboard.jpg" alt="Espionage play board" loading="lazy" /><figcaption class="mono">Play board</figcaption></figure>
-          <figure><img src="../assets/espionage/id-card.jpg" alt="Espionage ID card" loading="lazy" /><figcaption class="mono">ID card</figcaption></figure>
-        </div>
-        <p class="links"><a href="https://daniel-huang.itch.io/espionage5-0" target="_blank" rel="noopener">Play on itch.io &rarr;</a></p>
-      </div>
-    </article>
-
-    <!-- 08 -->
-    <article class="work" id="conciliation">
-      <header class="work-head">
-        <p class="n mono">08</p>
-        <h2>Conciliation</h2>
-        <dl class="meta">
-          <div><dt class="mono">Context</dt><dd>Scream Jam</dd></div>
-          <div><dt class="mono">Role</dt><dd>Team lead (7 people), lead programmer, designer</dd></div>
-          <div><dt class="mono">Tools</dt><dd>Unity, C#, Win32 API</dd></div>
-        </dl>
-      </header>
-      <div class="work-body">
-        <p>
-          A psychological horror game about mixing drinks for lives, which reaches outside its own window. The
-          game uses Windows system calls to spawn, move and re-render its windows on your desktop.
-        </p>
-        <h3>What I did</h3>
-        <ul>
-          <li>Led a 7-person team through the jam: scope, task planning and integration.</li>
-          <li>Implemented window manipulation with the Win32 API: creating, moving and controlling how game windows render.</li>
-          <li>Built mouse-gesture input, file tracking, gameplay logic and scenes.</li>
-        </ul>
-        <div class="gallery g1">
-          <figure><img src="https://img.itch.zone/aW1nLzE4Mjk2NzA1LnBuZw==/315x250%23c/Dn%2BK6a.png" alt="Conciliation cover" loading="lazy" referrerpolicy="no-referrer" class="small" /></figure>
-        </div>
-        <p class="links"><a href="https://daniel-huang.itch.io/mixology" target="_blank" rel="noopener">Play on itch.io &rarr;</a></p>
-      </div>
-    </article>
   </main>
 
   <footer class="foot">
