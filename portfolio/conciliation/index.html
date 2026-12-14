@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conciliation — Yi-Kai Huang</title>
+  <meta name="description" content="Conciliation: a Scream Jam 2024 psychological horror game whose window moves on your desktop." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../portfolio.css?v=6" />
+</head>
+<body>
+  <nav class="nav">
+    <a href="../#conciliation" class="brand mono">&larr; Portfolio</a>
+    <div class="nav-links mono">
+      <a href="../../">Homepage</a>
+      <a href="mailto:danielhuang0905@outlook.com">Email</a>
+    </div>
+  </nav>
+  <header class="head">
+    <p class="mono kicker">Case study · Game jam · Lead programmer</p>
+    <h1>Conciliation</h1>
+    <p class="lede">A psychological horror game about mixing a last drink for a man who will die tonight. The game window itself moves with your mouse, so what happens outside the window matters too.</p>
+    <dl class="case-meta">
+      <div><dt class="mono">Context</dt><dd>Scream Jam 2024</dd></div>
+      <div><dt class="mono">Team</dt><dd>6 people</dd></div>
+      <div><dt class="mono">My role</dt><dd>Team lead, lead programmer</dd></div>
+      <div><dt class="mono">Tools</dt><dd>Unity, C#, Win32 API</dd></div>
+    </dl>
+  </header>
+  <div class="case-hero"><img src="https://img.itch.zone/aW1hZ2UvMzA1NzcxMi8xODI5NDY4OS5wbmc=/original/86%2BRfz.png" alt="Conciliation" loading="lazy" referrerpolicy="no-referrer" /></div>
+  <main class="case">
+    <section>
+      <h2><span class="n">01</span>The idea</h2>
+      <p>
+        The guest is destined to die tonight, and nothing the player does changes that. What the player can
+        do is mix him something strong enough to make it easier. The horror is in the meta layer: the game window
+        moves with your mouse, and things happen in the parts of the desktop you are not looking at.
+      </p>
+    </section>
+    <section>
+      <h2><span class="n">02</span>My part of the team</h2>
+      <dl class="credits">
+        <dt>Team lead, lead programmer</dt><dd class="me">Yi-Kai (Daniel) Huang</dd>
+        <dt>Design, art</dt><dd>Nil Chen</dd>
+        <dt>Narrative design</dt><dd>Lydia Cheng</dd>
+        <dt>3D art</dt><dd>Vita Li, Wang Xinyi</dd>
+        <dt>Music</dt><dd>Sally</dd>
+      </dl>
+      <p style="margin-top:18px">I led the team through the jam: scope, task planning and integration.</p>
+    </section>
+    <section>
+      <h2><span class="n">03</span>Breaking the window</h2>
+      <ul>
+        <li>Used <b>Windows system calls</b> from Unity to create, move and control game windows, so the window follows the mouse across the desktop.</li>
+        <li>Controlled how and where each window renders, which is what lets the game hide events outside the player's view.</li>
+        <li>Built mouse-gesture input for dragging objects and pouring liquid, plus file tracking, gameplay logic and scene building.</li>
+      </ul>
+      <div class="gallery g2 wide">
+        <figure><img src="https://img.itch.zone/aW1hZ2UvMzA1NzcxMi8xODI5Njc3OC5wbmc=/original/dH1sep.png" alt="Screenshot" loading="lazy" referrerpolicy="no-referrer" /></figure>
+        <figure><img src="https://img.itch.zone/aW1hZ2UvMzA1NzcxMi8xODI5NDc0OC5wbmc=/original/%2BiPbvY.png" alt="Screenshot" loading="lazy" referrerpolicy="no-referrer" /></figure>
+        <figure><img src="https://img.itch.zone/aW1hZ2UvMzA1NzcxMi8xODI5NjkxNC5qcGc=/original/W58sMK.jpg" alt="Screenshot" loading="lazy" referrerpolicy="no-referrer" /></figure>
+        <figure><img src="https://img.itch.zone/aW1hZ2UvMzA1NzcxMi8xODI5NDY5MS5wbmc=/original/TgJWhb.png" alt="Screenshot" loading="lazy" referrerpolicy="no-referrer" /></figure>
+      </div>
+      <p><a class="readmore" href="https://daniel-huang.itch.io/mixology" target="_blank" rel="noopener">Play on itch.io (Windows)</a></p>
+    </section>
+  </main>
+  <nav class="next">
+    <a href="../">&larr; All work</a>
+    <a href="../via-3dgs/">3D Gaussian Splatting Pipeline &rarr;</a>
+  </nav>
+  <footer class="foot">
+    <p><a href="../../">Interactive homepage</a> · <a href="mailto:danielhuang0905@outlook.com">danielhuang0905@outlook.com</a></p>
+  </footer>
+</body>
+</html>

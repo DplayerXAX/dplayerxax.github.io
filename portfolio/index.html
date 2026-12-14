@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="portfolio.css?v=5" />
+  <link rel="stylesheet" href="portfolio.css?v=6" />
 </head>
 <body>
   <nav class="nav">
@@ -30,23 +30,23 @@
     </p>
 
     <ol class="index" id="index">
-      <li><a href="#transmutation"><span class="thumb"><img src="../assets/projects/transmutation.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" /></span><span class="cap"><span class="n mono">01</span><b>Transmutation</b><span class="t mono">Shaders · Unity URP</span></span></a></li>
-      <li><a href="#shaders"><span class="thumb"><img src="../assets/shaderlab/angel-ruins.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" /></span><span class="cap"><span class="n mono">02</span><b>Real-time &amp; Offline Rendering</b><span class="t mono">Shaders · Blender</span></span></a></li>
-      <li><a href="#physical-sim"><span class="thumb"><img src="../assets/projects/physical-sim.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" /></span><span class="cap"><span class="n mono">03</span><b>Physical Simulation &amp; Sound</b><span class="t mono">Research · C++ / Qt</span></span></a></li>
-      <li><a href="#geo-world"><span class="thumb"><img src="../assets/projects/geo-4.png" alt="" loading="lazy" referrerpolicy="no-referrer" /></span><span class="cap"><span class="n mono">04</span><b>Geo World</b><span class="t mono">Team game · Unity / Wwise</span></span></a></li>
-      <li><a href="#ommetaphobia"><span class="thumb"><img src="https://img.itch.zone/aW1hZ2UvNDA5ODEyMC8yNDQyODQ5OC5wbmc=/original/x6gUcq.png" alt="" loading="lazy" referrerpolicy="no-referrer" /></span><span class="cap"><span class="n mono">05</span><b>Ommetaphobia</b><span class="t mono">Team game · face tracking</span></span></a></li>
-      <li><a href="#espionage"><span class="thumb"><img src="../assets/experience/espionage.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" /></span><span class="cap"><span class="n mono">06</span><b>Espionage 5.0</b><span class="t mono">Game · Unity / networking</span></span></a></li>
-      <li><a href="#conciliation"><span class="thumb"><img src="https://img.itch.zone/aW1hZ2UvMzA1NzcxMi8xODI5NDY4OS5wbmc=/original/86%2BRfz.png" alt="" loading="lazy" referrerpolicy="no-referrer" /></span><span class="cap"><span class="n mono">07</span><b>Conciliation</b><span class="t mono">Game jam · Unity / Win32</span></span></a></li>
-      <li><a href="#via-3dgs"><span class="thumb"><span class="ph mono">LiDAR → SLAM → 3DGS</span></span><span class="cap"><span class="n mono">08</span><b>3D Gaussian Splatting</b><span class="t mono">Reconstruction · CUDA</span></span></a></li>
+      <li><a href="transmutation/"><span class="thumb"><img src="../assets/projects/transmutation.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" /></span><span class="cap"><span class="n mono">01</span><b>Transmutation</b><span class="t mono">Shaders · Unity URP</span></span></a></li>
+      <li><a href="rendering/"><span class="thumb"><img src="../assets/shaderlab/angel-ruins.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" /></span><span class="cap"><span class="n mono">02</span><b>Real-time &amp; Offline Rendering</b><span class="t mono">Shaders · Blender</span></span></a></li>
+      <li><a href="physical-sim/"><span class="thumb"><img src="../assets/projects/physical-sim.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" /></span><span class="cap"><span class="n mono">03</span><b>Physical Simulation &amp; Sound</b><span class="t mono">Research · C++ / Qt</span></span></a></li>
+      <li><a href="geo-world/"><span class="thumb"><img src="../assets/projects/geo-4.png" alt="" loading="lazy" referrerpolicy="no-referrer" /></span><span class="cap"><span class="n mono">04</span><b>Geo World</b><span class="t mono">Team game · Unity / Wwise</span></span></a></li>
+      <li><a href="ommetaphobia/"><span class="thumb"><img src="https://img.itch.zone/aW1hZ2UvNDA5ODEyMC8yNDQyODQ5OC5wbmc=/original/x6gUcq.png" alt="" loading="lazy" referrerpolicy="no-referrer" /></span><span class="cap"><span class="n mono">05</span><b>Ommetaphobia</b><span class="t mono">Team game · face tracking</span></span></a></li>
+      <li><a href="espionage/"><span class="thumb"><img src="../assets/experience/espionage.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" /></span><span class="cap"><span class="n mono">06</span><b>Espionage 5.0</b><span class="t mono">Game · Unity / networking</span></span></a></li>
+      <li><a href="conciliation/"><span class="thumb"><img src="https://img.itch.zone/aW1hZ2UvMzA1NzcxMi8xODI5NDY4OS5wbmc=/original/86%2BRfz.png" alt="" loading="lazy" referrerpolicy="no-referrer" /></span><span class="cap"><span class="n mono">07</span><b>Conciliation</b><span class="t mono">Game jam · Unity / Win32</span></span></a></li>
+      <li><a href="via-3dgs/"><span class="thumb"><span class="ph mono">LiDAR → SLAM → 3DGS</span></span><span class="cap"><span class="n mono">08</span><b>3D Gaussian Splatting</b><span class="t mono">Reconstruction · CUDA</span></span></a></li>
     </ol>
   </header>
 
   <main>
     <!-- 01 -->
-    <article class="work" id="transmutation">
+    <article class="work" id="transmutation" data-href="transmutation/">
       <header class="work-head">
         <p class="n mono">01</p>
-        <h2>Transmutation</h2>
+        <h2><a href="transmutation/">Transmutation</a></h2>
         <dl class="meta">
           <div><dt class="mono">Context</dt><dd>Team capstone game, NYU Game Center</dd></div>
           <div><dt class="mono">When</dt><dd>2026</dd></div>
@@ -62,23 +62,23 @@
         </p>
         <h3>What I did</h3>
         <ul>
-          <li>Wrote the cave and water shaders: a hanging lake, light leaking through a water ceiling, and stylized "strange water" surfaces.</li>
+          <li>Wrote the cave and water shaders: a hanging lake, light leaking through a and stylized "strange water" surfaces.</li>
           <li>Made the flora shaders that glow and react inside the underground scenes.</li>
         </ul>
         <div class="gallery g2">
           <figure><img src="../assets/transmutation/strange-water.jpg" alt="Translucent water creatures in the cave" loading="lazy" /><figcaption class="mono">Strange water</figcaption></figure>
           <figure><img src="../assets/transmutation/hanging-lake.jpg" alt="Hanging lake in the cave" loading="lazy" /><figcaption class="mono">Hanging lake</figcaption></figure>
-          <figure><img src="../assets/transmutation/ceiling-water.jpg" alt="Water ceiling" loading="lazy" /><figcaption class="mono">Water ceiling</figcaption></figure>
+          <figure><img src="../assets/transmutation/bone-dragon.jpg" alt="Translucent bone dragon creature" loading="lazy" /><figcaption class="mono">Bone dragon</figcaption></figure>
           <figure><img src="../assets/transmutation/flora.jpg" alt="Glowing flora" loading="lazy" /><figcaption class="mono">Flora</figcaption></figure>
         </div>
         <p><a class="readmore" href="transmutation/">Read the case study &rarr;</a></p>
       </div>
     </article>
     <!-- 02 -->
-    <article class="work" id="shaders">
+    <article class="work" id="shaders" data-href="rendering/">
       <header class="work-head">
         <p class="n mono">02</p>
-        <h2>Real-time &amp; Offline Rendering</h2>
+        <h2><a href="rendering/">Real-time &amp; Offline Rendering</a></h2>
         <dl class="meta">
           <div><dt class="mono">Context</dt><dd>ShaderLab coursework and personal work</dd></div>
           <div><dt class="mono">When</dt><dd>2025 – 2026</dd></div>
@@ -106,18 +106,18 @@
           <figure><video src="../assets/shaderlab/painted-sky.mp4" poster="../assets/shaderlab/painted-sky.jpg" muted loop playsinline preload="none" controls></video><figcaption class="mono">Painted Sky</figcaption></figure>
         </div>
         <p class="links"><a href="../#shaders">Live WebGL versions on my homepage &rarr;</a></p>
-        <p><a class="readmore" href="echoes/">Read the Echoes of the Forgotten Era case study &rarr;</a></p>
+        <p><a class="readmore" href="rendering/">Read the case study &rarr;</a> &nbsp; <a class="readmore" href="echoes/">Echoes of the Forgotten Era &rarr;</a></p>
       </div>
     </article>
     <!-- 03 -->
-    <article class="work" id="physical-sim">
+    <article class="work" id="physical-sim" data-href="physical-sim/">
       <header class="work-head">
         <p class="n mono">03</p>
-        <h2>Physical Simulation &amp; Sound</h2>
+        <h2><a href="physical-sim/">Physical Simulation &amp; Sound</a></h2>
         <dl class="meta">
           <div><dt class="mono">Context</dt><dd>Undergraduate research, NYU Courant</dd></div>
-          <div><dt class="mono">Advisor</dt><dd>Prof. Gizem Kayar · DURF funded</dd></div>
-          <div><dt class="mono">Status</dt><dd>In progress</dd></div>
+          <div><dt class="mono">Advisor</dt><dd>Prof. Gizem Kayar · $1,250 DURF grant</dd></div>
+          <div><dt class="mono">When</dt><dd>Sep 2026 – now</dd></div>
           <div><dt class="mono">Tools</dt><dd>C++, Qt, OpenGL, modal synthesis</dd></div>
         </dl>
       </header>
@@ -137,7 +137,8 @@
         <h3>The sound</h3>
         <ul>
           <li>Modal synthesis: an object's sound is a sum of damped resonant modes, and where it is struck decides which modes ring.</li>
-          <li>Next: driving those modes from the simulator's contact events, then coupling sound to SPH fluids.</li>
+          <li>Acoustic transfer: how each mode radiates into the air and reaches the listener.</li>
+          <li>Next: driving those modes from the simulator's contact events, then extending from rigid bodies to SPH fluids.</li>
         </ul>
         <div class="gallery g1">
           <figure><img src="../assets/projects/physical-sim.jpg" alt="Physical simulator, rigid and soft bodies" loading="lazy" /></figure>
@@ -147,14 +148,14 @@
       </div>
     </article>
     <!-- 04 -->
-    <article class="work" id="geo-world">
+    <article class="work" id="geo-world" data-href="geo-world/">
       <header class="work-head">
         <p class="n mono">04</p>
-        <h2>Geo World</h2>
+        <h2><a href="geo-world/">Geo World</a></h2>
         <dl class="meta">
-          <div><dt class="mono">Context</dt><dd>Team game, in development</dd></div>
+          <div><dt class="mono">When</dt><dd>May 2026 – now · in development</dd></div>
           <div><dt class="mono">Team</dt><dd>4 people: 3 programmers, 1 artist</dd></div>
-          <div><dt class="mono">Role</dt><dd>Lead programmer; sole author of music, SFX and shaders</dd></div>
+          <div><dt class="mono">Role</dt><dd>Lead programmer, game designer, composer; shaders</dd></div>
           <div><dt class="mono">Tools</dt><dd>Unity, C#, HLSL, Wwise</dd></div>
         </dl>
       </header>
@@ -167,7 +168,7 @@
         <h3>What I did</h3>
         <ul>
           <li>Lead programmer on a team of three: owned the core architecture and gameplay systems, including units that pathfind across every face of the placed blocks, not just the ground.</li>
-          <li>All music and sound effects, built as interactive audio in Wwise so the player's structures drive notes and arpeggios in time.</li>
+          <li>A state-driven procedural music system in Wwise: block types and spatial events map to musical events, and music logic is separate from audio assets, so a new level layout yields new music.</li>
           <li>All shaders, including the Manifold Skybox and Painted Sky with idle, combat and victory states.</li>
         </ul>
         <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/o2Ps0QJzsjA" title="Geo World trailer" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
@@ -182,15 +183,15 @@
       </div>
     </article>
     <!-- 05 -->
-    <article class="work" id="ommetaphobia">
+    <article class="work" id="ommetaphobia" data-href="ommetaphobia/">
       <header class="work-head">
         <p class="n mono">05</p>
-        <h2>Ommetaphobia</h2>
+        <h2><a href="ommetaphobia/">Ommetaphobia</a></h2>
         <dl class="meta">
           <div><dt class="mono">Context</dt><dd>Major Studio, Fall 2025 · 3-week proof of concept</dd></div>
           <div><dt class="mono">Team</dt><dd>5 people</dd></div>
           <div><dt class="mono">Role</dt><dd>Lead programmer, game designer, shaders, logo and poster</dd></div>
-          <div><dt class="mono">Tools</dt><dd>Unity, C#, webcam face and blink detection</dd></div>
+          <div><dt class="mono">Tools</dt><dd>Unity, C#, MediaPipe</dd></div>
         </dl>
       </header>
       <div class="work-body">
@@ -202,10 +203,11 @@
         </p>
         <h3>What I did</h3>
         <ul>
-          <li>Lead programmer: built the face and blink detection pipeline and the dimension-switching system around it.</li>
+          <li>Lead programmer: real-time face and blink detection with MediaPipe, and the dimension-switching system built around it.</li>
           <li>Co-designed the game and co-wrote the shader effects.</li>
           <li>Designed the logo, cover and poster.</li>
         </ul>
+        <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/dYq10SsJv8g" title="Ommetaphobia trailer" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
         <div class="gallery g2">
           <figure><img src="https://img.itch.zone/aW1hZ2UvNDA5ODEyMC8yNDQyODQ5OC5wbmc=/original/x6gUcq.png" alt="Ommetaphobia screenshot" loading="lazy" referrerpolicy="no-referrer" /></figure>
           <figure><img src="https://img.itch.zone/aW1hZ2UvNDA5ODEyMC8yNDQyNzk0OC5wbmc=/original/4%2B2RZ6.png" alt="Ommetaphobia screenshot" loading="lazy" referrerpolicy="no-referrer" /></figure>
@@ -213,17 +215,19 @@
           <figure><img src="https://img.itch.zone/aW1hZ2UvNDA5ODEyMC8yNDQyNzk0Ny5wbmc=/original/TRpeLJ.png" alt="Ommetaphobia screenshot" loading="lazy" referrerpolicy="no-referrer" /></figure>
         </div>
         <p class="links"><a href="https://daniel-huang.itch.io/ommetaphobia" target="_blank" rel="noopener">Download on itch.io &rarr;</a></p>
+        <p><a class="readmore" href="ommetaphobia/">Read the case study &rarr;</a></p>
       </div>
     </article>
     <!-- 06 -->
-    <article class="work" id="espionage">
+    <article class="work" id="espionage" data-href="espionage/">
       <header class="work-head">
         <p class="n mono">06</p>
-        <h2>Espionage 5.0</h2>
+        <h2><a href="espionage/">Espionage 5.0</a></h2>
         <dl class="meta">
-          <div><dt class="mono">Context</dt><dd>Personal project, high school to now</dd></div>
-          <div><dt class="mono">Role</dt><dd>Designer, programmer, artist</dd></div>
-          <div><dt class="mono">Tools</dt><dd>Unity, C#, networking, Illustrator</dd></div>
+          <div><dt class="mono">Context</dt><dd>Personal project, iterated since high school</dd></div>
+          <div><dt class="mono">When</dt><dd>v5.0: Sep 2024 – May 2025</dd></div>
+          <div><dt class="mono">Role</dt><dd>Lead programmer, systems designer, artist</dd></div>
+          <div><dt class="mono">Tools</dt><dd>Unity, C#, RPC networking, Illustrator</dd></div>
         </dl>
       </header>
       <div class="work-body">
@@ -233,22 +237,26 @@
           a rule set, playtest, and rebuild until the systems hold up.
         </p>
         <ul>
-          <li>Carried the design from a printed board game into a networked 3D game.</li>
+          <li>Carried the design from a printed board game into a networked 3D game for up to 8 players.</li>
+          <li>Engineered RPC-driven, server-authoritative state sync, with data serialization and an event-driven architecture for real-time player communication.</li>
+          <li>Built modular UI and C# game logic around a state machine with 5+ gameplay states.</li>
           <li>Designed the cards, board and identity art in an Art Deco style.</li>
         </ul>
+        <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/MeViA6b6ffM" title="Espionage 5.0 trailer" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
         <div class="gallery g3">
           <figure><img src="../assets/experience/espionage.jpg" alt="Espionage 5.0 3D board" loading="lazy" /><figcaption class="mono">3D board</figcaption></figure>
           <figure><img src="../assets/espionage/playboard.jpg" alt="Espionage play board" loading="lazy" /><figcaption class="mono">Play board</figcaption></figure>
           <figure><img src="../assets/espionage/id-card.jpg" alt="Espionage ID card" loading="lazy" /><figcaption class="mono">ID card</figcaption></figure>
         </div>
         <p class="links"><a href="https://daniel-huang.itch.io/espionage5-0" target="_blank" rel="noopener">Play on itch.io &rarr;</a></p>
+        <p><a class="readmore" href="espionage/">Read the case study &rarr;</a></p>
       </div>
     </article>
     <!-- 07 -->
-    <article class="work" id="conciliation">
+    <article class="work" id="conciliation" data-href="conciliation/">
       <header class="work-head">
         <p class="n mono">07</p>
-        <h2>Conciliation</h2>
+        <h2><a href="conciliation/">Conciliation</a></h2>
         <dl class="meta">
           <div><dt class="mono">Context</dt><dd>Scream Jam 2024</dd></div>
           <div><dt class="mono">Role</dt><dd>Team lead (7 people), lead programmer, designer</dd></div>
@@ -273,25 +281,26 @@
           <figure><img src="https://img.itch.zone/aW1hZ2UvMzA1NzcxMi8xODI5NjkxNC5qcGc=/original/W58sMK.jpg" alt="Conciliation screenshot" loading="lazy" referrerpolicy="no-referrer" /></figure>
         </div>
         <p class="links"><a href="https://daniel-huang.itch.io/mixology" target="_blank" rel="noopener">Play on itch.io &rarr;</a></p>
+        <p><a class="readmore" href="conciliation/">Read the case study &rarr;</a></p>
       </div>
     </article>
     <!-- 08 -->
-    <article class="work" id="via-3dgs">
+    <article class="work" id="via-3dgs" data-href="via-3dgs/">
       <header class="work-head">
         <p class="n mono">08</p>
-        <h2>3D Gaussian Splatting Pipeline</h2>
+        <h2><a href="via-3dgs/">3D Gaussian Splatting Pipeline</a></h2>
         <dl class="meta">
           <div><dt class="mono">Context</dt><dd>VIA Technologies, Edge AI internship</dd></div>
           <div><dt class="mono">When</dt><dd>May – Aug 2026</dd></div>
           <div><dt class="mono">Role</dt><dd>Software engineering intern, sole owner of the pipeline</dd></div>
-          <div><dt class="mono">Tools</dt><dd>ROS 1, RS-FAST-LIVO, Python, PyTorch, CUDA, WSL2</dd></div>
+          <div><dt class="mono">Tools</dt><dd>ROS 1, FAST-LIVO, COLMAP, CUDA, PyTorch, Isaac Sim</dd></div>
         </dl>
       </header>
       <div class="work-body">
         <p>
-          The goal was to turn raw captures from a RoboSense Active Camera (LiDAR + RGB + depth) into a
-          photorealistic 3D Gaussian Splatting scene that can be viewed in real time. I built the pipeline end
-          to end, from recorded sensor bags to a trained splat model.
+          The goal was to turn raw captures of factory scenes from a RoboSense Active Camera (LiDAR + RGB +
+          depth) into a photorealistic 3D reconstruction, as both a mesh and a Gaussian Splatting scene. I
+          built the pipeline end to end and raised reconstruction quality from <b>27 dB to 33 dB PSNR</b>.
         </p>
         <figure class="diagram" aria-label="Pipeline diagram">
           <ol>
@@ -308,8 +317,12 @@
           <li>Diagnosed motion-correction failures caused by ROS topic queue overflow when playing bags from the WSL 9P filesystem, and reworked how bags were stored and replayed.</li>
           <li>Wrote bridge scripts that convert the sensor's proprietary RGBA depth encoding into 16-bit inverse depth, so depth could supervise 3DGS training.</li>
           <li>Set up and trained INRIA 3DGS (Python 3.10, CUDA 11.8, PyTorch 2.1) on the converted data.</li>
+          <li>Cut COLMAP processing from 2 hours to 16 minutes (about 87% less) with native CUDA builds and bundle adjustment convergence tuning.</li>
+          <li>Diagnosed SLAM drift with a custom pose-jump detection method.</li>
+          <li>Evaluated monocular depth models and integrated Depth Anything V2, testing its reliability on reflective surfaces.</li>
+          <li>Also built a virtual tracking simulation in Unity and NVIDIA Isaac Sim for a multi-camera (MV3DT) system.</li>
         </ul>
-        <!-- TODO: add a splat render or a short fly-through video here -->
+        <p><a class="readmore" href="via-3dgs/">Read the case study &rarr;</a></p>
       </div>
     </article>
 
@@ -324,5 +337,14 @@
   <footer class="foot">
     <p>More games on <a href="https://daniel-huang.itch.io" target="_blank" rel="noopener">itch.io</a> · <a href="../">Interactive homepage</a> · <a href="mailto:danielhuang0905@outlook.com">danielhuang0905@outlook.com</a></p>
   </footer>
+  <script>
+    // Click anywhere on a project block to open its case study (links, media and text selection excluded)
+    document.querySelectorAll(".work[data-href]").forEach((el) => {
+      el.addEventListener("click", (e) => {
+        if (e.target.closest("a, video, iframe, button") || String(getSelection())) return;
+        location.href = el.dataset.href;
+      });
+    });
+  </script>
 </body>
 </html>

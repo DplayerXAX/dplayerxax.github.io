@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Espionage 5.0 — Yi-Kai Huang</title>
+  <meta name="description" content="Espionage 5.0: a spy card game iterated from a high-school board game into an online 3D multiplayer game." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../portfolio.css?v=6" />
+</head>
+<body>
+  <nav class="nav">
+    <a href="../#espionage" class="brand mono">&larr; Portfolio</a>
+    <div class="nav-links mono">
+      <a href="../../">Homepage</a>
+      <a href="mailto:danielhuang0905@outlook.com">Email</a>
+    </div>
+  </nav>
+  <header class="head">
+    <p class="mono kicker">Case study · Personal project · Multiplayer</p>
+    <h1>Espionage 5.0</h1>
+    <p class="lede">A spy card game I first designed on paper in high school and have rebuilt again and again. Version 5.0 is a 3D, turn-based online game for up to 8 players.</p>
+    <dl class="case-meta">
+      <div><dt class="mono">Context</dt><dd>Personal project, iterated since high school</dd></div>
+      <div><dt class="mono">v5.0</dt><dd>Sep 2024 – May 2025</dd></div>
+      <div><dt class="mono">My role</dt><dd>Lead programmer, systems designer, artist</dd></div>
+      <div><dt class="mono">Tools</dt><dd>Unity, C#, RPC networking, Illustrator</dd></div>
+    </dl>
+  </header>
+  <div class="case-hero"><div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/MeViA6b6ffM" title="Espionage 5.0 trailer" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div></div>
+  <main class="case">
+    <section>
+      <h2><span class="n">01</span>Five versions of one game</h2>
+      <p>
+        Espionage started as a printed board game played with friends. Each version came from playtesting the
+        last one: rules that stalled the table were cut, roles that dominated were rebalanced, and eventually the
+        game moved from paper to an online version, then to the 3D multiplayer game it is now.
+      </p>
+      <div class="callout"><p>It is the project that taught me to design by iteration: build, play, rewrite.</p></div>
+      <div class="gallery g2">
+        <figure><img src="../../assets/espionage/playboard.jpg" alt="Espionage play board" loading="lazy" /><figcaption class="mono">Play board</figcaption></figure>
+        <figure><img src="../../assets/espionage/id-card.jpg" alt="Espionage ID card" loading="lazy" /><figcaption class="mono">ID card</figcaption></figure>
+      </div>
+    </section>
+    <section>
+      <h2><span class="n">02</span>Networking</h2>
+      <ul>
+        <li><b>Server-authoritative state</b>: clients send intentions through RPCs, and the server decides the result and syncs it, so no client can cheat the turn order.</li>
+        <li><b>Serialization and events</b>: game state and player messages are serialized and broadcast through an event-driven architecture for real-time communication.</li>
+        <li>Supports up to <b>8 players</b> in one match.</li>
+      </ul>
+    </section>
+    <section>
+      <h2><span class="n">03</span>Game structure</h2>
+      <p>
+        The game runs as a state machine with 5+ gameplay states, and the UI is built from modular components
+        that react to state changes rather than polling game logic. I also designed the cards, board and
+        identity art in an Art Deco style.
+      </p>
+      <div class="gallery g2">
+        <figure><img src="../../assets/experience/espionage.jpg" alt="Espionage 3D board" loading="lazy" /><figcaption class="mono">3D board</figcaption></figure>
+        <figure><img src="../../assets/espionage/cardback.jpg" alt="Espionage card back" loading="lazy" /><figcaption class="mono">Card back</figcaption></figure>
+      </div>
+      <p><a class="readmore" href="https://daniel-huang.itch.io/espionage5-0" target="_blank" rel="noopener">Play on itch.io</a></p>
+    </section>
+  </main>
+  <nav class="next">
+    <a href="../">&larr; All work</a>
+    <a href="../conciliation/">Conciliation &rarr;</a>
+  </nav>
+  <footer class="foot">
+    <p><a href="../../">Interactive homepage</a> · <a href="mailto:danielhuang0905@outlook.com">danielhuang0905@outlook.com</a></p>
+  </footer>
+</body>
+</html>

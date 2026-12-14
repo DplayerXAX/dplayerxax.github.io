@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Gaussian Splatting Pipeline — Yi-Kai Huang</title>
+  <meta name="description" content="An end-to-end mesh and 3D Gaussian Splatting reconstruction pipeline for factory scenes at VIA Technologies." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../portfolio.css?v=6" />
+</head>
+<body>
+  <nav class="nav">
+    <a href="../#via-3dgs" class="brand mono">&larr; Portfolio</a>
+    <div class="nav-links mono">
+      <a href="../../">Homepage</a>
+      <a href="mailto:danielhuang0905@outlook.com">Email</a>
+    </div>
+  </nav>
+  <header class="head">
+    <p class="mono kicker">Case study · Internship · Reconstruction</p>
+    <h1>3D Gaussian Splatting Pipeline</h1>
+    <p class="lede">At VIA Technologies I built an end-to-end pipeline that turns sensor captures of factory scenes into photorealistic 3D reconstructions, both as meshes and as Gaussian Splatting scenes.</p>
+    <dl class="case-meta">
+      <div><dt class="mono">Context</dt><dd>VIA Technologies, Edge AI</dd></div>
+      <div><dt class="mono">When</dt><dd>May – Aug 2026</dd></div>
+      <div><dt class="mono">My role</dt><dd>Software engineering intern</dd></div>
+      <div><dt class="mono">Tools</dt><dd>ROS 1, FAST-LIVO, COLMAP, CUDA, PyTorch</dd></div>
+    </dl>
+  </header>
+  <div class="case-hero"><figure class="diagram"><ol><li><b>Capture</b><span>RoboSense Active Camera: LiDAR + RGB + depth, ROS bags up to 92 GB</span></li><li><b>Poses</b><span>FAST-LIVO SLAM and COLMAP</span></li><li><b>Depth</b><span>Sensor depth and Depth Anything V2 → 16-bit inverse depth</span></li><li><b>Train</b><span>3DGS with depth supervision on CUDA</span></li><li><b>Output</b><span>Mesh + real-time splat scene</span></li></ol></figure></div>
+  <main class="case">
+    <section>
+      <h2><span class="n">01</span>Results</h2>
+      <ul>
+        <li>Reconstruction quality raised from <b>27 dB to 33 dB PSNR</b>.</li>
+        <li>COLMAP processing cut from <b>2 hours to 16 minutes</b> (about 87% less).</li>
+      </ul>
+    </section>
+    <section>
+      <h2><span class="n">02</span>Making it faster</h2>
+      <p>
+        COLMAP was the bottleneck. I rebuilt it natively with CUDA and tuned bundle adjustment convergence, so it
+        stops refining once further iterations no longer improve the solution.
+      </p>
+    </section>
+    <section>
+      <h2><span class="n">03</span>Making it correct</h2>
+      <ul>
+        <li><b>SLAM drift</b>: I wrote a pose-jump detection method that flags sudden jumps in the camera trajectory, which made drift visible and traceable to its cause.</li>
+        <li><b>Data handling</b>: motion-correction failures turned out to come from ROS topic queue overflow when replaying huge bags from a slow filesystem; I changed how bags are stored and replayed.</li>
+        <li><b>Depth</b>: the sensor's proprietary RGBA depth is converted to 16-bit inverse depth for training. I also evaluated monocular depth models, integrated Depth Anything V2 and tested where it fails, especially on reflective surfaces.</li>
+      </ul>
+    </section>
+    <section>
+      <h2><span class="n">04</span>Also at VIA</h2>
+      <p>
+        I built a virtual tracking simulation in Unity and NVIDIA Isaac Sim, modeled on an MV3DT multi-camera
+        system, so tracking could be tested without the physical setup.
+      </p>
+      <!-- TODO: add a splat render or mesh screenshot if it can be shared -->
+    </section>
+  </main>
+  <nav class="next">
+    <a href="../">&larr; All work</a>
+    <a href="../transmutation/">Transmutation &rarr;</a>
+  </nav>
+  <footer class="foot">
+    <p><a href="../../">Interactive homepage</a> · <a href="mailto:danielhuang0905@outlook.com">danielhuang0905@outlook.com</a></p>
+  </footer>
+</body>
+</html>

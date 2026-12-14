@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../portfolio.css?v=5" />
+  <link rel="stylesheet" href="../portfolio.css?v=6" />
 </head>
 <body>
   <nav class="nav">
@@ -19,13 +19,13 @@
     </div>
   </nav>
   <header class="head">
-    <p class="mono kicker">Case study · Undergraduate research · Simulation</p>
+    <p class="mono kicker">Case study · Undergraduate research · Sep 2026 – now</p>
     <h1>Physical Simulation & Sound</h1>
     <p class="lede">Animated objects usually get recorded sound effects layered on afterward. My research asks whether that sound can be generated directly from the physics. I wrote my own simulator as the foundation.</p>
     <dl class="case-meta">
       <div><dt class="mono">Context</dt><dd>Undergraduate research, NYU Courant</dd></div>
       <div><dt class="mono">Advisor</dt><dd>Prof. Gizem Kayar</dd></div>
-      <div><dt class="mono">Funding</dt><dd>NYU DURF</dd></div>
+      <div><dt class="mono">Funding</dt><dd>$1,250 NYU DURF grant</dd></div>
       <div><dt class="mono">Tools</dt><dd>C++, Qt, OpenGL</dd></div>
     </dl>
   </header>
@@ -76,8 +76,10 @@ f_i  mode frequency   (from the object's shape and material)
 d_i  damping          (how fast the mode dies out)
 a_i  amplitude        (from the contact: position, force)</pre>
       <p>
-        The simulator's contact events supply where and how hard each impact is, which sets the amplitudes. A
-        small interactive version of this runs on my homepage.
+        The simulator's contact events supply where and how hard each impact is, which sets the amplitudes.
+        The second half is <b>acoustic transfer</b>: how strongly each mode radiates into the air and reaches the
+        listener, which depends on the object's shape. A small interactive version of modal synthesis runs on
+        my homepage.
       </p>
       <p><a class="readmore" href="../../#research">Strike the bar on my homepage</a></p>
     </section>
@@ -90,7 +92,7 @@ a_i  amplitude        (from the contact: position, force)</pre>
       </p>
       <ul>
         <li>Next: drive modal synthesis directly from the simulator's contacts.</li>
-        <li>Then: extend from solids to fluids, coupling sound to the lab's SPH work.</li>
+        <li>Then: extend from rigid bodies to SPH fluids, the lab's focus: physically based sound animation for SPH simulations.</li>
       </ul>
       <!-- TODO: confirm study status and timeline -->
     </section>

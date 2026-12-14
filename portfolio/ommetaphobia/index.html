@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ommetaphobia — Yi-Kai Huang</title>
+  <meta name="description" content="Ommetaphobia: a horror game controlled by your blinks, built in a 3-week proof of concept." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../portfolio.css?v=6" />
+</head>
+<body>
+  <nav class="nav">
+    <a href="../#ommetaphobia" class="brand mono">&larr; Portfolio</a>
+    <div class="nav-links mono">
+      <a href="../../">Homepage</a>
+      <a href="mailto:danielhuang0905@outlook.com">Email</a>
+    </div>
+  </nav>
+  <header class="head">
+    <p class="mono kicker">Case study · Team game · Lead programmer</p>
+    <h1>Ommetaphobia</h1>
+    <p class="lede">A real-time 3D horror game controlled by your face. The webcam tracks your face and blinks, and blinking changes the world you are in. Built in a 3-week proof of concept.</p>
+    <dl class="case-meta">
+      <div><dt class="mono">Context</dt><dd>NYU Major Studio, Fall 2025</dd></div>
+      <div><dt class="mono">Team</dt><dd>5 people</dd></div>
+      <div><dt class="mono">My role</dt><dd>Lead programmer, co-designer, shaders, key art</dd></div>
+      <div><dt class="mono">Tools</dt><dd>Unity, C#, MediaPipe</dd></div>
+    </dl>
+  </header>
+  <div class="case-hero"><div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/dYq10SsJv8g" title="Ommetaphobia trailer" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div></div>
+  <main class="case">
+    <section>
+      <h2><span class="n">01</span>The idea</h2>
+      <p>
+        You play an underpaid worker at the D.M.D.A.C., the Department of Multi-Dimensional Anomaly Control,
+        sent to restore an abandoned space facility. The way through is moving between dimensions, and the
+        controller is your own face: blinking is not a button you can press when you choose, so the game turns an
+        involuntary act into the core mechanic.
+      </p>
+      <div class="callout"><p>Design question: what happens to horror when the player can't fully control their own input?</p></div>
+    </section>
+    <section>
+      <h2><span class="n">02</span>My part of the team</h2>
+      <dl class="credits">
+        <dt>Lead programmer</dt><dd class="me">Yi-Kai (Daniel) Huang</dd>
+        <dt>Secondary programming</dt><dd>Henry Amato, Yunhang Qin</dd>
+        <dt>Level design, 3D art</dt><dd>Yunhang Qin</dd>
+        <dt>3D scene art</dt><dd>Ariia Zhou, Ashley Celidon, Yunhang Qin</dd>
+        <dt>2D UI art</dt><dd>Ariia Zhou</dd>
+        <dt>Logo, cover, poster</dt><dd class="me">Yi-Kai (Daniel) Huang</dd>
+        <dt>Shader effects</dt><dd class="me">Yi-Kai (Daniel) Huang, Yunhang Qin</dd>
+        <dt>Project management</dt><dd>Ashley Celidon</dd>
+        <dt>Game design</dt><dd>Whole team</dd>
+      </dl>
+    </section>
+    <section>
+      <h2><span class="n">03</span>Blink as input</h2>
+      <ul>
+        <li>Real-time face and blink detection from the webcam with <b>MediaPipe</b>, fed into Unity every frame.</li>
+        <li>A dimension system built around that signal: a detected blink moves the player and the world into another dimension.</li>
+        <li>Shipped a downloadable Windows build that needs only a front-facing camera.</li>
+      </ul>
+      <div class="gallery g2 wide">
+        <figure><img src="https://img.itch.zone/aW1hZ2UvNDA5ODEyMC8yNDQyODQ5OC5wbmc=/original/x6gUcq.png" alt="Screenshot" loading="lazy" referrerpolicy="no-referrer" /></figure>
+        <figure><img src="https://img.itch.zone/aW1hZ2UvNDA5ODEyMC8yNDQyNzk0OC5wbmc=/original/4%2B2RZ6.png" alt="Screenshot" loading="lazy" referrerpolicy="no-referrer" /></figure>
+        <figure><img src="https://img.itch.zone/aW1hZ2UvNDA5ODEyMC8yNDQyNTYzMC5wbmc=/original/PW1J0r.png" alt="Screenshot" loading="lazy" referrerpolicy="no-referrer" /></figure>
+        <figure><img src="https://img.itch.zone/aW1hZ2UvNDA5ODEyMC8yNDQyNTYzMS5wbmc=/original/v%2FB0L7.png" alt="Screenshot" loading="lazy" referrerpolicy="no-referrer" /></figure>
+      </div>
+    </section>
+    <section>
+      <h2><span class="n">04</span>What came next</h2>
+      <p>
+        The project later grew into <b>Entropy</b>, a 3D horror game in Unreal Engine inspired by Ommetaphobia.
+      </p>
+      <p>
+        <a class="readmore" href="https://daniel-huang.itch.io/ommetaphobia" target="_blank" rel="noopener">Download Ommetaphobia</a>
+        &nbsp; <a class="readmore" href="https://dpavg.itch.io/entropy" target="_blank" rel="noopener">See Entropy</a>
+      </p>
+    </section>
+  </main>
+  <nav class="next">
+    <a href="../">&larr; All work</a>
+    <a href="../espionage/">Espionage 5.0 &rarr;</a>
+  </nav>
+  <footer class="foot">
+    <p><a href="../../">Interactive homepage</a> · <a href="mailto:danielhuang0905@outlook.com">danielhuang0905@outlook.com</a></p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Real-time & Offline Rendering — Yi-Kai Huang</title>
+  <meta name="description" content="Real-time shaders in Unity and WebGL, and offline rendering in Blender." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../portfolio.css?v=6" />
+</head>
+<body>
+  <nav class="nav">
+    <a href="../#shaders" class="brand mono">&larr; Portfolio</a>
+    <div class="nav-links mono">
+      <a href="../../">Homepage</a>
+      <a href="mailto:danielhuang0905@outlook.com">Email</a>
+    </div>
+  </nav>
+  <header class="head">
+    <p class="mono kicker">Case study · Shaders · Blender</p>
+    <h1>Real-time & Offline Rendering</h1>
+    <p class="lede">Two sides of the same interest: shaders that have to run every frame, and an offline render where light can take hours. Each real-time piece asks how far one pass of noise, raymarching and stylized lighting can go.</p>
+    <dl class="case-meta">
+      <div><dt class="mono">Context</dt><dd>ShaderLab coursework, CG course, personal work</dd></div>
+      <div><dt class="mono">When</dt><dd>2025 – 2026</dd></div>
+      <div><dt class="mono">Role</dt><dd>Solo</dd></div>
+      <div><dt class="mono">Tools</dt><dd>Unity, HLSL, GLSL / WebGL2, Blender</dd></div>
+    </dl>
+  </header>
+  <div class="case-hero"><video src="../../assets/shaderlab/watercave.mp4" poster="../../assets/shaderlab/watercave-poster.jpg" muted loop playsinline autoplay></video></div>
+  <main class="case">
+    <section>
+      <h2><span class="n">01</span>The Water Draws the Cave</h2>
+      <p>
+        A raymarched water surface where the caustics do the drawing: the bright patterns the water throws are
+        what outline the rock around it. The cave exists only where light from the water reaches it.
+      </p>
+    </section>
+    <section>
+      <h2><span class="n">02</span>Stylized surfaces</h2>
+      <p>
+        <b>Toon Water</b> and <b>Mind Surf</b> build stylized surfaces from layered noise and banded lighting:
+        a few flat tones instead of smooth shading, with noise scrolling at different speeds so the surface never
+        repeats.
+      </p>
+      <div class="gallery g2 wide">
+        <figure><video src="../../assets/shaderlab/toon-water.mp4" poster="../../assets/shaderlab/toon-water.jpg" muted loop playsinline preload="none" controls></video><figcaption class="mono">Toon Water</figcaption></figure>
+        <figure><video src="../../assets/shaderlab/mind-surf.mp4" poster="../../assets/shaderlab/mind-surf.jpg" muted loop playsinline preload="none" controls></video><figcaption class="mono">Mind Surf</figcaption></figure>
+      </div>
+    </section>
+    <section>
+      <h2><span class="n">03</span>Skies with states</h2>
+      <p>
+        For Geo World I wrote skies that react to the game: the <b>Manifold Skybox</b> blends between idle,
+        combat and victory states, and <b>Painted Sky</b> renders a brush-stroke sky procedurally.
+      </p>
+      <p>
+        I later ported the Manifold Skybox and several ShaderLab pieces from Unity HLSL to WebGL2 by hand so they
+        run live on my homepage. There, a click switches the sky to combat and a long press plays the victory
+        state.
+      </p>
+      <div class="gallery g2 wide">
+        <figure><video src="../../assets/shaderlab/painted-sky.mp4" poster="../../assets/shaderlab/painted-sky.jpg" muted loop playsinline preload="none" controls></video><figcaption class="mono">Painted Sky</figcaption></figure>
+        <figure><img src="../../assets/shaderlab/geoworld-village.jpg" alt="Geo World sky" loading="lazy" /><figcaption class="mono">Manifold Skybox in Geo World</figcaption></figure>
+      </div>
+      <p><a class="readmore" href="../../#shaders">See them live on my homepage</a></p>
+    </section>
+    <section>
+      <h2><span class="n">04</span>Offline: Echoes of the Forgotten Era</h2>
+      <p>
+        On the offline side, a Blender Cycles scene of a ruined seaside church lit only through stained glass,
+        with volumetric fog and FLIP-simulated water. It has its own case study.
+      </p>
+      <div class="gallery g1 wide">
+        <figure><img src="../../assets/shaderlab/angel-ruins.jpg" alt="Echoes of the Forgotten Era" loading="lazy" /><figcaption class="mono">Echoes of the Forgotten Era · Blender Cycles</figcaption></figure>
+      </div>
+      <p><a class="readmore" href="../echoes/">Read the Echoes case study</a></p>
+    </section>
+  </main>
+  <nav class="next">
+    <a href="../">&larr; All work</a>
+    <a href="../echoes/">Echoes of the Forgotten Era &rarr;</a>
+  </nav>
+  <footer class="foot">
+    <p><a href="../../">Interactive homepage</a> · <a href="mailto:danielhuang0905@outlook.com">danielhuang0905@outlook.com</a></p>
+  </footer>
+</body>
+</html>

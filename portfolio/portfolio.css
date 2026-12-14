@@ -81,8 +81,8 @@ h3 { font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: upperc
 
 /* Pipeline diagram */
 .diagram ol { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-top: 28px; counter-reset: step; }
-.work-body .diagram li { position: relative; margin: 0; max-width: none; padding: 14px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg-2); counter-increment: step; }
-.work-body .diagram li::before { content: counter(step, decimal-leading-zero); position: static; width: auto; height: auto; border-radius: 0; background: none; display: block; font: 11px var(--mono); color: var(--klein-hi); margin-bottom: 6px; }
+.work-body .diagram li, .case-hero .diagram li { position: relative; margin: 0; max-width: none; padding: 14px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg-2); counter-increment: step; }
+.work-body .diagram li::before, .case-hero .diagram li::before { content: counter(step, decimal-leading-zero); position: static; width: auto; height: auto; border-radius: 0; background: none; display: block; font: 11px var(--mono); color: var(--klein-hi); margin-bottom: 6px; }
 .diagram li:not(:last-child)::after { content: "→"; position: absolute; right: -9px; top: 50%; transform: translateY(-50%); color: var(--klein-hi); font-size: 13px; z-index: 1; }
 .diagram b { display: block; font-weight: 600; }
 .diagram span { display: block; font-size: 13px; line-height: 1.4; color: var(--dim); margin-top: 4px; }
@@ -136,3 +136,10 @@ h3 { font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: upperc
 .yt { position: relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #000; }
 .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .work-body .yt { margin-top: 30px; border-radius: 10px; }
+.work[data-href] { cursor: pointer; }
+.work h2 a { text-decoration: none; transition: color .2s; }
+.work[data-href]:hover h2 a { color: var(--klein-hi); }
+.work h2 a::after { content: " \2192"; font-size: .55em; vertical-align: middle; color: var(--klein-hi); opacity: 0; transition: opacity .2s; }
+.work[data-href]:hover h2 a::after { opacity: 1; }
+.case-hero .diagram ol { margin-top: 0; }
+.case-hero .diagram li { padding: 18px 16px; }
