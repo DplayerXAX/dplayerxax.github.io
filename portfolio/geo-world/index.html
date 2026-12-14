@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Geo World — Yi-Kai Huang</title>
+  <meta name="description" content="Geo World: a tower defense roguelike where building paths also composes music." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../portfolio.css?v=5" />
+</head>
+<body>
+  <nav class="nav">
+    <a href="../#geo-world" class="brand mono">&larr; Portfolio</a>
+    <div class="nav-links mono">
+      <a href="../../">Homepage</a>
+      <a href="mailto:danielhuang0905@outlook.com">Email</a>
+    </div>
+  </nav>
+  <header class="head">
+    <p class="mono kicker">Case study · Team game · Lead programmer</p>
+    <h1>Geo World</h1>
+    <p class="lede">A tower defense roguelike where you defend by building geometry, and the structures you build also play as music. I was the lead programmer and the sole author of the music, sound and shaders.</p>
+    <dl class="case-meta">
+      <div><dt class="mono">Team</dt><dd>4: 3 programmers, 1 artist</dd></div>
+      <div><dt class="mono">My role</dt><dd>Lead programmer; music, SFX, shaders</dd></div>
+      <div><dt class="mono">Status</dt><dd>Tutorial + 2 levels playable</dd></div>
+      <div><dt class="mono">Tools</dt><dd>Unity, C#, HLSL, Wwise</dd></div>
+    </dl>
+  </header>
+  <div class="case-hero"><div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/o2Ps0QJzsjA" title="Geo World trailer" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div></div>
+  <main class="case">
+    <section>
+      <h2><span class="n">01</span>The idea</h2>
+      <p>
+        Most tower defense games treat the map as a fixed board. In Geo World the player builds the board: you
+        place blocks to shape the path enemies walk, and every block type also carries a musical part. A good
+        defense and a good composition are built in the same act.
+      </p>
+      <div class="callout"><p>Design goal: strategy, spatial reasoning and expression in a single action.</p></div>
+    </section>
+    <section>
+      <h2><span class="n">02</span>My part of the team</h2>
+      <dl class="credits">
+        <dt>Lead programmer</dt><dd class="me">Yi-Kai (Daniel) Huang</dd>
+        <dt>Programming</dt><dd>Marcus Song, Deng Zhiyuan</dd>
+        <dt>2D, 3D art and UI</dt><dd>Aria Zhou</dd>
+        <dt>Music, SFX, shaders</dt><dd class="me">Yi-Kai (Daniel) Huang</dd>
+      </dl>
+      <p style="margin-top:18px">
+        As lead programmer I owned the core systems and how they fit together, and I wrote all the audio and
+        shaders myself.
+      </p>
+    </section>
+    <section>
+      <h2><span class="n">03</span>Building on every surface</h2>
+      <p>
+        Blocks are placed on a grid with an orbit camera, a grid overlay and proximity snapping, and rotate into
+        place smoothly. Units do not walk only on the ground: they pathfind across <b>every face</b> of the placed
+        blocks, up walls and over edges.
+      </p>
+      <ul>
+        <li>I build a <b>surface graph</b>: one node per walkable block face, with edges to neighboring faces on the same plane and around convex and concave corners.</li>
+        <li>Pathfinding runs on that graph, so a path can climb a wall and continue on the top face.</li>
+        <li>Placing or removing a block updates the graph locally, so the path reacts to building in real time.</li>
+      </ul>
+      <div class="gallery g2 wide">
+        <figure><img src="https://img.itch.zone/aW1hZ2UvNDg5OTc1MC8yOTI5MTExMi5wbmc=/original/arodaH.png" alt="Geo World screenshot" loading="lazy" referrerpolicy="no-referrer" /></figure>
+        <figure><img src="../../assets/projects/geo-4.png" alt="Geo World screenshot" loading="lazy" /></figure>
+      </div>
+    </section>
+    <section>
+      <h2><span class="n">04</span>Music from structure</h2>
+      <p>
+        Each block type drives an <b>arpeggiator</b>, so the shape of the level decides the music. Audio runs in
+        Wwise: banks are loaded with AkBank, each sounding object carries an AkGameObj, and gameplay posts
+        events as units move along the path, so notes land in time with what the player sees.
+      </p>
+      <p>Turn the sound on in the trailer at the top of this page: the music you hear is built by the level.</p>
+      <div class="gallery g1">
+        <figure><img src="../../assets/projects/geo-anim.gif" alt="Geo World gameplay" loading="lazy" /><figcaption class="mono">Building and defending</figcaption></figure>
+      </div>
+    </section>
+    <section>
+      <h2><span class="n">05</span>Look and feel</h2>
+      <p>
+        I wrote the skies: a <b>Manifold Skybox</b> with idle, combat and victory states that blend as the fight
+        starts and ends, and a <b>Painted Sky</b> shader. The idle and combat states also run live in WebGL on my
+        homepage.
+      </p>
+      <div class="gallery g2 wide">
+        <figure><img src="../../assets/shaderlab/geoworld-village.jpg" alt="Geo World village" loading="lazy" /></figure>
+        <figure><img src="../../assets/projects/geo-3.png" alt="Geo World screenshot" loading="lazy" /></figure>
+      </div>
+      <p><a class="readmore" href="https://daniel-huang.itch.io/geo-world" target="_blank" rel="noopener">Play on itch.io</a></p>
+    </section>
+  </main>
+  <nav class="next">
+    <a href="../">&larr; All work</a>
+    <a href="../transmutation/">Transmutation &rarr;</a>
+  </nav>
+  <footer class="foot">
+    <p><a href="../../">Interactive homepage</a> · <a href="mailto:danielhuang0905@outlook.com">danielhuang0905@outlook.com</a></p>
+  </footer>
+</body>
+</html>

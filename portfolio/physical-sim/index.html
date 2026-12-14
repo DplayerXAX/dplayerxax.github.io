@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Physical Simulation & Sound — Yi-Kai Huang</title>
+  <meta name="description" content="A physics simulator I wrote from scratch as the base of my research on physically based sound." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../portfolio.css?v=5" />
+</head>
+<body>
+  <nav class="nav">
+    <a href="../#physical-sim" class="brand mono">&larr; Portfolio</a>
+    <div class="nav-links mono">
+      <a href="../../">Homepage</a>
+      <a href="mailto:danielhuang0905@outlook.com">Email</a>
+    </div>
+  </nav>
+  <header class="head">
+    <p class="mono kicker">Case study · Undergraduate research · Simulation</p>
+    <h1>Physical Simulation & Sound</h1>
+    <p class="lede">Animated objects usually get recorded sound effects layered on afterward. My research asks whether that sound can be generated directly from the physics. I wrote my own simulator as the foundation.</p>
+    <dl class="case-meta">
+      <div><dt class="mono">Context</dt><dd>Undergraduate research, NYU Courant</dd></div>
+      <div><dt class="mono">Advisor</dt><dd>Prof. Gizem Kayar</dd></div>
+      <div><dt class="mono">Funding</dt><dd>NYU DURF</dd></div>
+      <div><dt class="mono">Tools</dt><dd>C++, Qt, OpenGL</dd></div>
+    </dl>
+  </header>
+  <div class="case-hero"><img src="../../assets/projects/physical-sim.jpg" alt="Physical simulator with rigid and soft bodies" /></div>
+  <main class="case">
+    <section>
+      <h2><span class="n">01</span>The question</h2>
+      <p>
+        When an object falls in a game or an animation, its sound is usually a recorded sample chosen after the
+        fact. That breaks easily: the same clip plays no matter what was hit, how hard, or where. Physically
+        based sound synthesis computes the sound from the simulation itself, so a different impact gives a
+        different sound.
+      </p>
+      <div class="callout"><p>Research question: can sound synthesized from simulation be perceived as real as recorded sound?</p></div>
+    </section>
+    <section>
+      <h2><span class="n">02</span>Groundwork</h2>
+      <p>
+        I proposed this direction to Prof. Kayar, whose lab works on fluid simulation (SPH), and she agreed to
+        take it on. The first semester was literature research: I studied prior work on synthesized sound for
+        animation, including <i>Harmonic Fluids</i>, which generates water sound from simulated bubbles, and wrote a
+        research proposal that was funded by NYU's Dean's Undergraduate Research Fund.
+      </p>
+    </section>
+    <section>
+      <h2><span class="n">03</span>The simulator</h2>
+      <p>
+        To generate sound from physics I need physics I fully control, so I wrote a simulator from scratch
+        instead of using an engine.
+      </p>
+      <ul>
+        <li><b>Rigid bodies</b> with collision detection, contact response, and per-object friction and restitution.</li>
+        <li><b>Soft bodies</b> built from tetrahedra, with a choice of integrators (Verlet and others) to compare stability.</li>
+        <li><b>Debug views</b> that draw edges and tetrahedra, and a <b>Qt interface</b> for editing scenes and parameters live.</li>
+      </ul>
+      <!-- TODO: add a short video or GIF of the simulator running, and a screenshot of the Qt UI -->
+    </section>
+    <section>
+      <h2><span class="n">04</span>From contact to sound</h2>
+      <p>
+        The sound side uses <b>modal synthesis</b>. A struck object rings as a sum of damped resonant modes, each a
+        sine wave with its own frequency and decay. Where and how hard it is hit decides how strongly each mode is
+        excited:
+      </p>
+      <pre>sound(t) = Σ  a_i · e^(-d_i · t) · sin(2π · f_i · t)
+             i
+f_i  mode frequency   (from the object's shape and material)
+d_i  damping          (how fast the mode dies out)
+a_i  amplitude        (from the contact: position, force)</pre>
+      <p>
+        The simulator's contact events supply where and how hard each impact is, which sets the amplitudes. A
+        small interactive version of this runs on my homepage.
+      </p>
+      <p><a class="readmore" href="../../#research">Strike the bar on my homepage</a></p>
+    </section>
+    <section>
+      <h2><span class="n">05</span>Evaluation and next steps</h2>
+      <p>
+        To test the research question I designed an in-person listening study: participants rate how real
+        simulated and recorded clips sound, without knowing which is which. I completed human-subjects training,
+        prepared the IRB protocol, and wrote the offline web page that plays the clips and records ratings.
+      </p>
+      <ul>
+        <li>Next: drive modal synthesis directly from the simulator's contacts.</li>
+        <li>Then: extend from solids to fluids, coupling sound to the lab's SPH work.</li>
+      </ul>
+      <!-- TODO: confirm study status and timeline -->
+    </section>
+  </main>
+  <nav class="next">
+    <a href="../">&larr; All work</a>
+    <a href="../geo-world/">Geo World &rarr;</a>
+  </nav>
+  <footer class="foot">
+    <p><a href="../../">Interactive homepage</a> · <a href="mailto:danielhuang0905@outlook.com">danielhuang0905@outlook.com</a></p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Echoes of the Forgotten Era — Yi-Kai Huang</title>
+  <meta name="description" content="A ruined seaside church lit through stained glass: lighting, volumetrics and fluid simulation in Blender." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../portfolio.css?v=5" />
+</head>
+<body>
+  <nav class="nav">
+    <a href="../#shaders" class="brand mono">&larr; Portfolio</a>
+    <div class="nav-links mono">
+      <a href="../../">Homepage</a>
+      <a href="mailto:danielhuang0905@outlook.com">Email</a>
+    </div>
+  </nav>
+  <header class="head">
+    <p class="mono kicker">Case study · Offline rendering · Blender</p>
+    <h1>Echoes of the Forgotten Era</h1>
+    <p class="lede">A ruined seaside church where stained glass turns sunlight into colored light. A still render built around the Tyndall effect, refraction, volumetric fog and simulated water.</p>
+    <dl class="case-meta">
+      <div><dt class="mono">Context</dt><dd>Computer graphics course project</dd></div>
+      <div><dt class="mono">When</dt><dd>Dec 2026</dd></div>
+      <div><dt class="mono">Role</dt><dd>Solo: scene, lighting, simulation</dd></div>
+      <div><dt class="mono">Tools</dt><dd>Blender, Cycles, FLIP fluids</dd></div>
+    </dl>
+  </header>
+  <div class="case-hero"><img src="../../assets/shaderlab/angel-ruins.jpg" alt="Final render: a statue lit by stained-glass light shafts" /></div>
+  <main class="case">
+    <section>
+      <h2><span class="n">01</span>Vision</h2>
+      <p>
+        The reference was the ruined shrines in <i>The Legend of Zelda</i>: quiet places with sacred light. I wanted a
+        ruined church by the sea, where the only light comes through stained glass and colors the air itself.
+        The mood: sacred, abandoned, mysterious, broken, ritualistic.
+      </p>
+      <p>The technical focus: the Tyndall effect, reflection and refraction, volumetrics and water.</p>
+      <div class="gallery g1">
+        <figure><img src="../../assets/echoes/sketch.jpg" alt="Concept sketch" loading="lazy" /><figcaption class="mono">Concept sketch</figcaption></figure>
+      </div>
+    </section>
+    <section>
+      <h2><span class="n">02</span>Stained glass</h2>
+      <ul>
+        <li>Modeled six glass panels cut to the apse arches and set into the wall, building on Melange 3D's "Church Window" tutorial.</li>
+        <li>Mapped a real stained-glass photo across the panels.</li>
+        <li>Capped the apse so no plain white light leaks around the glass.</li>
+      </ul>
+      <div class="gallery g2">
+        <figure><img src="../../assets/echoes/glass-test.jpg" alt="Stained glass test" loading="lazy" /><figcaption class="mono">Glass test</figcaption></figure>
+        <figure><img src="../../assets/echoes/gobo-test.jpg" alt="Light through the glass" loading="lazy" /><figcaption class="mono">Colored light test</figcaption></figure>
+      </div>
+    </section>
+    <section>
+      <h2><span class="n">03</span>Light and the Tyndall effect</h2>
+      <p>The look depends on light taking the color of the glass and then becoming visible in the air.</p>
+      <ul>
+        <li><b>Tinted Transparent BSDF</b>: light passing through takes the glass color. I pushed the saturation of the rays (×1.5) so the beams read clearly.</li>
+        <li><b>Shadow-only gobo</b>: the sun can enter only through the glass.</li>
+        <li><b>Volumetric fog</b> (density 0.015, anisotropy 0.7), lit only by the sun, so the rest of the church stays dark and the beams stand out.</li>
+      </ul>
+      <div class="gallery g1">
+        <figure><img src="../../assets/echoes/fog.jpg" alt="Volumetric fog test" loading="lazy" /><figcaption class="mono">Fog lit only by the sun</figcaption></figure>
+      </div>
+    </section>
+    <section>
+      <h2><span class="n">04</span>Water</h2>
+      <ul>
+        <li>An Ocean modifier for the open sea outside, and a <b>FLIP fluid simulation</b> for the flooded floor.</li>
+        <li>0.6 m of still water; inflow pulses push waves over the statue's base, and an outflow drains the extra so the level settles.</li>
+        <li>Bubbles, spray and foam as small particle spheres.</li>
+        <li>Baked data, mesh and particles at resolution 160 over 120 frames: a 13.7 GB cache.</li>
+      </ul>
+      <div class="gallery g2">
+        <figure><img src="../../assets/echoes/water-shader.jpg" alt="Ocean shader nodes" loading="lazy" /><figcaption class="mono">Ocean material</figcaption></figure>
+        <figure><img src="../../assets/echoes/water-sim.jpg" alt="FLIP water with spray" loading="lazy" /><figcaption class="mono">FLIP simulation</figcaption></figure>
+      </div>
+    </section>
+    <section>
+      <h2><span class="n">05</span>Iteration</h2>
+      <p>From a bright seaside test to the final shot: the camera moved inside, the scene got darker, and the light got more saturated.</p>
+      <div class="gallery g2 wide">
+        <figure><img src="../../assets/echoes/iter-1.jpg" alt="Iteration 1" loading="lazy" /><figcaption class="mono">01 · seaside, daylight</figcaption></figure>
+        <figure><img src="../../assets/echoes/iter-2.jpg" alt="Iteration 2" loading="lazy" /><figcaption class="mono">02 · statue and glass</figcaption></figure>
+        <figure><img src="../../assets/echoes/iter-3.jpg" alt="Iteration 3" loading="lazy" /><figcaption class="mono">03 · inside, darker</figcaption></figure>
+        <figure><img src="../../assets/echoes/iter-4.jpg" alt="Iteration 4" loading="lazy" /><figcaption class="mono">04 · saturated beams</figcaption></figure>
+      </div>
+    </section>
+    <section>
+      <h2><span class="n">06</span>Reflection</h2>
+      <p>
+        Final: Blender Cycles, 1920 × 1080, 128 samples, OptiX GPU. Drawing is not my strength, so this
+        project was about getting from a rough sketch to a full scene through lighting and simulation instead.
+        Some details are tuned for the look rather than for physical accuracy. The water was the hardest part:
+        every quality check meant hours of baking, and the simulation crashed more than once. A hardware failure
+        before the deadline cut the planned animation down to a still; finishing the animation is the next step.
+      </p>
+      <h2 style="margin-top:40px;font-size:18px">Asset credits</h2>
+      <ul>
+        <li>Church: "Ruined Elden Ring Church", Tim Friedmann (Sketchfab, CC BY-NC 4.0)</li>
+        <li>Statue: "Cemetery Statuary - Eeles", misterdevious (Sketchfab, CC BY-NC-SA 4.0)</li>
+        <li>Stained glass image: pictavio (Pixabay)</li>
+        <li>Rocks, ivy, broom creeper, moss: Quixel Megascans</li>
+        <li>Tutorial: Melange 3D, "Church Window in Blender"</li>
+      </ul>
+    </section>
+  </main>
+  <nav class="next">
+    <a href="../">&larr; All work</a>
+    <a href="../physical-sim/">Physical Simulation & Sound &rarr;</a>
+  </nav>
+  <footer class="foot">
+    <p><a href="../../">Interactive homepage</a> · <a href="mailto:danielhuang0905@outlook.com">danielhuang0905@outlook.com</a></p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Transmutation — Yi-Kai Huang</title>
+  <meta name="description" content="How I built the look of Transmutation's underground world with custom URP shaders." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../portfolio.css?v=5" />
+</head>
+<body>
+  <nav class="nav">
+    <a href="../#transmutation" class="brand mono">&larr; Portfolio</a>
+    <div class="nav-links mono">
+      <a href="../../">Homepage</a>
+      <a href="mailto:danielhuang0905@outlook.com">Email</a>
+    </div>
+  </nav>
+  <header class="head">
+    <p class="mono kicker">Case study · Team capstone · Graphics</p>
+    <h1>Transmutation</h1>
+    <p class="lede">A first-person game about creatures, ecology and transformation. I was responsible for how its underground world looks: a cave that is almost entirely dark, revealed only by water and living light.</p>
+    <dl class="case-meta">
+      <div><dt class="mono">Context</dt><dd>NYU Game Center capstone</dd></div>
+      <div><dt class="mono">When</dt><dd>2026</dd></div>
+      <div><dt class="mono">My role</dt><dd>Graphics programmer, shader author</dd></div>
+      <div><dt class="mono">Tools</dt><dd>Unity URP, HLSL, Shader Graph</dd></div>
+    </dl>
+  </header>
+  <div class="case-hero"><img src="../../assets/projects/transmutation.jpg" alt="Transmutation in-game scene" /></div>
+  <main class="case">
+    <section>
+      <h2><span class="n">01</span>The goal</h2>
+      <p>
+        The team wanted the underground to feel alive and unknowable. Our constraint was darkness: most of the
+        cave is never lit in the usual way. So every surface the player can read had to come from something in
+        the world itself: water that reflects, plants that glow, light that leaks in through water.
+      </p>
+      <div class="callout"><p>Design rule I worked to: if you can see it, something in the world is lighting it.</p></div>
+    </section>
+    <section>
+      <h2><span class="n">02</span>My part of the team</h2>
+      <p>
+        Transmutation was a team capstone. My job was the rendering: I wrote the custom shaders for the cave,
+        the water and the flora, and tuned lighting and post-processing so the scenes hold up in near-darkness.
+      </p>
+      <ul>
+        <li><b>Water</b>: the hanging lake, the water ceiling that light leaks through, and stylized "strange water" surfaces.</li>
+        <li><b>Flora</b>: emissive plants that glow and react inside the underground scenes.</li>
+      </ul>
+    </section>
+    <section>
+      <h2><span class="n">03</span>Process</h2>
+      <p>
+        Each effect started as an isolated test scene, then moved into the level once it read correctly in the
+        dark. Below are the main pieces in roughly the order they were built.
+      </p>
+      <div class="gallery g1 wide">
+        <figure><img src="../../assets/transmutation/strange-water.jpg" alt="Translucent water creatures in the cave" loading="lazy" /><figcaption class="mono">Strange water</figcaption></figure>
+      </div>
+      <div class="gallery g2 wide">
+        <figure><img src="../../assets/transmutation/hanging-lake.jpg" alt="Hanging lake" loading="lazy" /><figcaption class="mono">Hanging lake</figcaption></figure>
+        <figure><img src="../../assets/transmutation/ceiling-water.jpg" alt="Water ceiling" loading="lazy" /><figcaption class="mono">Water ceiling</figcaption></figure>
+      </div>
+      <!-- TODO: add an early vs. final comparison, or a screenshot of a test scene -->
+    </section>
+    <section>
+      <h2><span class="n">04</span>Techniques</h2>
+      <p>The shaders are written in HLSL for URP. The building blocks I relied on most:</p>
+      <ul>
+        <li><b>Fresnel</b> terms so water and glass brighten at grazing angles, which is often the only cue that a surface is there in the dark.</li>
+        <li><b>Triplanar projection</b> so rock and water textures wrap irregular cave meshes without UV seams.</li>
+        <li><b>Fractal noise (FBM)</b> for moving water and drifting surfaces.</li>
+        <li><b>HDR emission with bloom</b>, balanced so glowing flora lights the scene without washing it out.</li>
+      </ul>
+      <!-- TODO: add one short shader excerpt or a node graph screenshot -->
+    </section>
+    <section>
+      <h2><span class="n">05</span>Result and reflection</h2>
+      <div class="gallery g1">
+        <figure><img src="../../assets/transmutation/flora.jpg" alt="Glowing flora" loading="lazy" /><figcaption class="mono">Flora</figcaption></figure>
+      </div>
+      <p>
+        The final scenes stay dark but readable: the player navigates by water and glow. The
+        biggest lesson was that darkness is a lighting problem, not an absence of lighting, and it has to be
+        designed together with level art from the start.
+      </p>
+      <!-- TODO: replace with your own reflection: what you would change, what you learned working with the team -->
+    </section>
+  </main>
+  <nav class="next">
+    <a href="../">&larr; All work</a>
+    <a href="../echoes/">Echoes of the Forgotten Era &rarr;</a>
+  </nav>
+  <footer class="foot">
+    <p><a href="../../">Interactive homepage</a> · <a href="mailto:danielhuang0905@outlook.com">danielhuang0905@outlook.com</a></p>
+  </footer>
+</body>
+</html>
